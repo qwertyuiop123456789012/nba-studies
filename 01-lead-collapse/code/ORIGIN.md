@@ -1,0 +1,1 @@
+From `lead-collapse-study.zip`, unchanged, except `v1_1_checks.py` and `v1_2_checks.py`, added on 2026-12-28. Its `prereg.md` and `prereg2.md` are exactly identical, byte for byte, to the locked `plan-h1.md` and `plan-h2-h3.md` one folder up, so they were not copied.
