@@ -1,7 +1,5 @@
 # NBA studies
 
-By Lucas Dee
-
 **[Does a 20-point lead really play like 15?](studies/01-lead-collapse/paper.pdf)**<br>
 Yes, at halftime. Between even teams, it ends as a 15-point win on average.
 
