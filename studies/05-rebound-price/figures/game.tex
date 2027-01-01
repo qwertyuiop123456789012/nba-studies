@@ -1,0 +1,16 @@
+% Every live miss of one game, in the order it happened. Long filled stems were recovered by the shooting team.
+\begin{tikzpicture}[x=.09in,y=.2in]
+  \foreach \s/\y/\n in {h/2.6/Houston,o/0/Portland}{
+    \draw[light,line width=.5pt] (0,\y) -- (48,\y); \node[anchor=east,font=\footnotesize] at (-.6,\y+.35) {\n};
+    \node[anchor=west,align=left,font=\footnotesize] at (48.6,\y+.35) {\val{\s\space won} of \val{\s\space n} recovered (\val{\s\space pct}\%)\\\val{\s\space pts} second-chance points};
+  }
+  \pgfplotstableset{col sep=semicolon}
+  \foreach \s/\y in {h/2.6,o/0}{
+    \pgfplotstableread{\figdata/game-\s0.csv}\T \pgfplotstablegetrowsof{\T}\pgfmathtruncatemacro\N{\pgfplotsretval-1}
+    \foreach \i in {0,...,\N}{\pgfplotstablegetelem{\i}{t}\of\T \draw[mid,line width=.5pt] (\pgfplotsretval,\y) -- ++(0,.42); \filldraw[fill=white,draw=mid,line width=.5pt] (\pgfplotsretval,\y+.42) circle (1.3pt);}
+    \pgfplotstableread{\figdata/game-\s1.csv}\T \pgfplotstablegetrowsof{\T}\pgfmathtruncatemacro\N{\pgfplotsretval-1}
+    \foreach \i in {0,...,\N}{\pgfplotstablegetelem{\i}{t}\of\T \draw[rust,line width=.9pt] (\pgfplotsretval,\y) -- ++(0,1.1); \fill[rust] (\pgfplotsretval,\y+1.1) circle (1.7pt);}
+  }
+  \draw[mid,line width=.4pt] (0,-.55) -- (48,-.55); \foreach \x in {0,12,24,36,48} {\draw[mid,line width=.4pt] (\x,-.55) -- ++(0,-.15); \node[below,inner sep=3pt] at (\x,-.7) {\x};}
+  \node[below] at (24,-1.5) {Minutes played};
+\end{tikzpicture}

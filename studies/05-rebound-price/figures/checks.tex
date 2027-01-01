@@ -1,0 +1,11 @@
+\begin{tikzpicture}
+\begin{axis}[coefs,width=3.42in,height=2.95in,xmin=-2.5,xmax=10,ymin=-.7,ymax=10.6,xtick={-2,0,2,4,6,8,10},ytick=data,yticklabels from table={\figdata/checks.csv}{label},xlabel={DREB\% group minus OREB\% group, points per 100 possessions}]
+  \addplot[draw=none,mark=none] table[x=x,y=pos]{\figdata/checks.csv}; \zeroline{-.7}{10.6}
+  \addplot+[ink,mark=*,mark options={fill=ink,scale=1.3},interval] table[x=x,y=pos,x error minus=minus,x error plus=plus]{\figdata/checks-main.csv};
+  \addplot+[mid,mark=*,mark options={fill=mid},interval] table[x=x,y=pos,x error minus=minus,x error plus=plus]{\figdata/checks-out.csv};
+  \addplot+[mid,mark=*,mark options={fill=white,draw=mid},interval] table[x=x,y=pos,x error minus=minus,x error plus=plus]{\figdata/checks-in.csv};
+  \addplot[draw=none,mark=none,nodes near coords,point meta=explicit symbolic,nodes near coords style={anchor=east,font=\footnotesize,ink}] table[x expr=12,y=pos,meta=est]{\figdata/checks.csv};
+  \addplot[draw=none,mark=none,nodes near coords,point meta=explicit symbolic,nodes near coords style={anchor=west,font=\footnotesize,ink}] table[x expr=12.1,y=pos,meta=ci]{\figdata/checks.csv};
+  \node[anchor=south east,mid,font=\footnotesize\itshape] at (axis cs:12,-.8) {Est.}; \node[anchor=south west,mid,font=\footnotesize\itshape] at (axis cs:12.1,-.8) {95\% CI};
+\end{axis}
+\end{tikzpicture}

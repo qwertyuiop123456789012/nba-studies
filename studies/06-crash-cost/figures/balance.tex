@@ -1,0 +1,15 @@
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=3 by 1,horizontal sep=.58in},journal,width=2.28in,height=2.1in,xmin=-.35,xmax=3.35,xtick={0,1,2,3},xticklabels={0,1,2,3--4},xlabel={Teammates crashing}]
+\nextgroupplot[title={(a) Share of shots,\\\phantom{(a) }by outcome (\%)},ymin=0,ymax=60]
+  \addplot[mid,densely dashed,mark=*,mark size=2.6pt,mark options={solid,fill=white}] table[x=k,y=share]{\figdata/balance-make.csv};
+  \addplot[ink,mark=*,mark size=2pt] table[x=k,y=share]{\figdata/balance-miss.csv};
+  \node[anchor=west] at (axis cs:2.05,44) {Misses}; \node[anchor=west,mid] at (axis cs:2.05,51) {Makes};
+  \draw[ink,line width=.9pt] (axis cs:1.62,44) -- (axis cs:2.02,44); \fill[ink] (axis cs:1.82,44) circle (2pt);
+  \draw[mid,densely dashed,line width=.9pt] (axis cs:1.62,51) -- (axis cs:2.02,51); \draw[mid,fill=white,line width=.8pt] (axis cs:1.82,51) circle (2.4pt);
+\nextgroupplot[title={(b) Offensive rebounds\\\phantom{(b) }per 100 misses},ymin=0,ymax=50,ytick={0,10,20,30,40,50}]
+  \addplot+[ink,mark=*,mark options={fill=ink},yinterval] table[x=k,y=oreb,y error=orebci]{\figdata/balance-miss.csv};
+\nextgroupplot[title={(c) Opponent points,\\\phantom{(c) }next possession},ymin=.8,ymax=1.3,ytick={.8,.9,1,1.1,1.2,1.3},yticklabel style={/pgf/number format/fixed zerofill,/pgf/number format/precision=1}]
+  \addplot+[ink,mark=*,mark options={fill=ink},yinterval] table[x expr=\thisrow{k}-.05,y=next,y error=nextci]{\figdata/balance-miss.csv};
+  \addplot+[mid,densely dashed,mark=*,mark options={solid,fill=white},yinterval,error bar style={solid,line width=.7pt}] table[x expr=\thisrow{k}+.05,y=next,y error=nextci]{\figdata/balance-make.csv};
+\end{groupplot}
+\end{tikzpicture}

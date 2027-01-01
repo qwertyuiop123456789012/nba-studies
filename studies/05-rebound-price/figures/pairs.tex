@@ -1,0 +1,17 @@
+\begin{tikzpicture}
+\newcommand{\change}[1]{%
+  \pgfplotstableread{\figdata/#1.csv}\T
+  \pgfplotsinvokeforeach{0,...,4}{%
+    \pgfplotstablegetelem{##1}{a}\of\T\edef\L{\pgfplotsretval}\pgfplotstablegetelem{##1}{b}\of\T\edef\Rr{\pgfplotsretval}\pgfplotstablegetelem{##1}{pos}\of\T\edef\Y{\pgfplotsretval}%
+    \edef\todo{\noexpand\draw[mid,line width=.8pt] (axis cs:\L,\Y) -- (axis cs:\Rr,\Y);}\todo}
+  \addplot[only marks,mark=*,mark size=2.3pt,mark options={fill=white,draw=mid,line width=.8pt}] table[x=a,y=pos]{\figdata/#1.csv};
+  \addplot[only marks,mark=*,mark size=2.3pt,mark options={fill=ink,draw=ink}] table[x=b,y=pos]{\figdata/#1.csv};
+  \addplot[draw=none,mark=none,nodes near coords,point meta=explicit symbolic,nodes near coords style={anchor=east,font=\footnotesize,ink,inner sep=0pt}] table[x expr=12.5,y=pos,meta=change]{\figdata/#1.csv};
+  \node[anchor=south east,mid,font=\footnotesize\itshape,inner sep=0pt] at (axis cs:12.5,-.45) {Change};}
+\begin{groupplot}[group style={group size=2 by 1,horizontal sep=.45in},coefs,width=2.76in,height=2.15in,ymin=-.6,ymax=4.9,xmin=-10,xmax=10,xtick={-10,-5,0,5,10},ytick=data,xlabel={Points per 100 possessions vs.\ league}]
+\nextgroupplot[yticklabels from table={\figdata/pairs-h.csv}{label},title={(a) Houston, 2022--23 to 2024--25}]
+  \zeroline{-.6}{4.9}\change{pairs-h}
+\nextgroupplot[yticklabels={},title={(b) Milwaukee, 2017--18 to 2018--19}]
+  \zeroline{-.6}{4.9}\change{pairs-m}
+\end{groupplot}
+\end{tikzpicture}

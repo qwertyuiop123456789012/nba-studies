@@ -1,0 +1,11 @@
+pos;label;kind;x;minus;plus;est;ci
+0;Main comparison, 48 per group;main;2.40490;1.62276;1.61689;$+$2.4;[0.8, 4.0]
+1.50000;No adjustment for regression to the mean;out;2.38994;1.75496;1.83768;$+$2.4;[0.6, 4.2]
+2.50000;Adjustment by prior net rating;out;2.49332;1.62421;1.61749;$+$2.5;[0.9, 4.1]
+3.50000;Adjustment by net rating and second chances;out;2.78204;1.58136;1.73638;$+$2.8;[1.2, 4.5]
+4.50000;48 largest declines, sign reversed;out;2.59538;1.77799;1.62952;$+$2.6;[0.8, 4.2]
+5.50000;Excluding 2012--13 and 2015--16;out;1.68677;1.50283;2.14062;$+$1.7;[0.2, 3.8]
+6.50000;Selection and outcome on separate games;in;1.66545;1.85417;1.82116;$+$1.7;[$-$0.2, 3.5]
+7.50000;24 largest increases;in;1.09673;1.76900;2.87116;$+$1.1;[$-$0.7, 4.0]
+8.50000;96 largest increases;in;0.91373;1.16740;1.11824;$+$0.9;[$-$0.3, 2.0]
+10.00000;Later seasons, 9 per group;in;4.09980;5.73233;5.35948;$+$4.1;[$-$1.6, 9.5]

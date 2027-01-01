@@ -1,0 +1,12 @@
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 1,horizontal sep=.75in},journal,width=3.2in,height=2.05in,ymin=-15,ymax=15,ytick={-10,-5,0,5,10,15},xmin=-.5,xmax=2.5,xtick=data,xticklabels={0 to 1,1 to 2,2 to 3--4},xlabel={Change in number of crashing teammates}]
+\nextgroupplot[title={(a) Change in offensive rebounds per 100 misses}]
+  \draw[light,line width=.5pt] (axis cs:-.5,0) -- (axis cs:2.5,0);
+  \addplot+[only marks,ink,mark=*,mark options={fill=ink},yinterval] table[x=pos,y=reb,y error minus=rebminus,y error plus=rebplus]{\figdata/steps.csv};
+  \addplot[draw=none,mark=none,nodes near coords,point meta=explicit symbolic,nodes near coords style={anchor=west,xshift=3pt,font=\footnotesize,ink}] table[x=pos,y=reb,meta=rebest]{\figdata/steps.csv};
+\nextgroupplot[title={(b) Change in net points per 100 jump shots}]
+  \draw[light,line width=.5pt] (axis cs:-.5,0) -- (axis cs:2.5,0);
+  \addplot+[only marks,ink,mark=*,mark options={fill=ink},yinterval] table[x=pos,y=V,y error minus=Vminus,y error plus=Vplus]{\figdata/steps.csv};
+  \addplot[draw=none,mark=none,nodes near coords,point meta=explicit symbolic,nodes near coords style={anchor=west,xshift=3pt,font=\footnotesize,ink}] table[x=pos,y=V,meta=Vest]{\figdata/steps.csv};
+\end{groupplot}
+\end{tikzpicture}

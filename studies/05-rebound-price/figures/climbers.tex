@@ -1,0 +1,21 @@
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 1,horizontal sep=.3in,yticklabels at=edge left},journal,width=3.3in,height=2.35in,xmin=-9,xmax=9,ymin=-17,ymax=17,xtick={-8,-4,0,4,8},ytick={-15,-10,-5,0,5,10,15}]
+\nextgroupplot[title={(a) OREB\%, \val{changes} year-over-year changes},xlabel={Change in OREB\% (percentage points)},ylabel={Change in remaining components\\(points per 100 possessions)},ylabel style={align=center}]
+  \draw[light,line width=.5pt] (axis cs:-9,0) -- (axis cs:9,0);
+  \addplot[only marks,mark=*,mark size=.9pt,light!85!black] table[x=x,y=y]{\figdata/climbers-O-rest.csv};
+  \addplot[only marks,mark=*,mark size=1.3pt,rust] table[x=x,y=y]{\figdata/climbers-O-top.csv};
+  \edef\todo{\noexpand\draw[ink,line width=1.2pt] (axis cs:\val{cut O},\val{mean O}) -- (axis cs:\val{end O},\val{mean O}) node[pos=1,anchor=west,inner sep=1pt,xshift=1pt,fill=white] {\val{mean label O}};}\todo
+\nextgroupplot[title={(b) DREB\%, \val{changes} year-over-year changes},xlabel={Change in DREB\% (percentage points)}]
+  \draw[light,line width=.5pt] (axis cs:-9,0) -- (axis cs:9,0);
+  \addplot[only marks,mark=*,mark size=.9pt,light!85!black] table[x=x,y=y]{\figdata/climbers-D-rest.csv};
+  \addplot[only marks,mark=square*,mark size=1.2pt,navy] table[x=x,y=y]{\figdata/climbers-D-top.csv};
+  \edef\todo{\noexpand\draw[ink,line width=1.2pt] (axis cs:\val{cut D},\val{mean D}) -- (axis cs:\val{end D},\val{mean D}) node[pos=1,anchor=west,inner sep=1pt,xshift=1pt,fill=white] {\val{mean label D}};}\todo
+\end{groupplot}
+\begin{axis}[at={(group c1r1.south west)},yshift=-1.0in,xshift=1.15in,anchor=north west,coefs,width=3.9in,height=2.1in,xmin=-4,xmax=4,ymin=-.6,ymax=5,xtick={-4,-2,0,2,4},ytick=data,yticklabels from table={\figdata/climb-parts-O.csv}{label},xlabel={Change, points per 100 possessions},title={(c) Components for the \val{climbers} largest increases in each percentage}]
+  \addplot[draw=none,mark=none] table[x=x,y=pos]{\figdata/climb-parts-O.csv}; \zeroline{-.6}{5}
+  \addplot+[rust,mark=*,mark options={fill=rust},interval] table[x=x,y=y,x error minus=minus,x error plus=plus]{\figdata/climb-parts-O.csv};
+  \addplot+[navy,mark=square*,mark options={fill=navy},interval] table[x=x,y=y,x error minus=minus,x error plus=plus]{\figdata/climb-parts-D.csv};
+  \node[anchor=west] at (axis cs:2.1,3.55) {OREB\% increases}; \node[anchor=west] at (axis cs:2.1,4.25) {DREB\% increases};
+  \fill[rust] (axis cs:1.95,3.55) circle (2pt); \node[fill=navy,inner sep=0pt,minimum size=4pt] at (axis cs:1.95,4.25) {};
+\end{axis}
+\end{tikzpicture}

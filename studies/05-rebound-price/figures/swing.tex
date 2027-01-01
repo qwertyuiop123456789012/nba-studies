@@ -1,0 +1,17 @@
+% The two sequences after a live miss. Values come from figures/data/values.tex.
+\begin{tikzpicture}[x=1in,y=1in,every node/.style={align=left,inner sep=2pt},head/.style={font=\footnotesize\itshape,mid,anchor=base west},dot/.style={circle,fill=ink,inner sep=0pt,minimum size=4pt}]
+  \foreach \x/\t in {0/Live miss,1.55/Current possession,3.15/Opponent's next possession,5.1/Net points} \node[head] at (\x-.03,1.45) {\t};
+  \draw[light,line width=.5pt] (-.03,1.39) -- (6.25,1.39);
+  \node[dot] (m) at (0,.5) {};
+  \draw[line width=.7pt] (m) -- (1.55,1) (m) -- (1.55,0);
+  \node[anchor=south,rotate=17.9] at (.75,.76) {offensive rebound}; \node[anchor=north,rotate=-17.9] at (.75,.24) {defensive rebound};
+  \draw[rust,line width=1.3pt] (1.55,1) -- (3.15,1); \draw[navy,densely dashed,line width=1.3pt] (3.15,1) -- (4.7,1);
+  \node[circle,fill=rust,inner sep=0pt,minimum size=5pt] at (1.55,1) {};
+  \draw[light,line width=.8pt] (1.55,0) -- (3.15,0); \draw[navy,densely dashed,line width=1.3pt] (3.15,0) -- (4.7,0); \node[circle,draw=mid,fill=white,inner sep=0pt,minimum size=5pt] at (1.55,0) {};
+  \foreach \y in {0,1}{\node[fill=navy,inner sep=0pt,minimum size=4.5pt] at (3.15,\y) {}; \draw[line width=.7pt] (4.7,\y-.07) -- (4.7,\y+.07);}
+  \node[anchor=north west] at (1.55,.96) {scores $a=\val{a}$}; \node[anchor=north west] at (3.15,.96) {scores $u=\val{u}$};
+  \node[anchor=north west] at (1.55,-.04) {possession ends}; \node[anchor=north west] at (3.15,-.04) {scores $b=\val{b}$};
+  \node[anchor=west] at (5.07,1) {$a-u=\val{a-u}$}; \node[anchor=west] at (5.07,0) {$-b=-\val{b}$};
+  \draw[line width=.5pt] (5.3,.86) -- (5.3,.14); \draw[line width=.5pt] (5.26,.86) -- (5.34,.86) (5.26,.14) -- (5.34,.14);
+  \node[anchor=west] at (5.38,.5) {$S=\val{S}$};
+\end{tikzpicture}

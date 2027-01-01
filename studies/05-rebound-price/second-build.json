@@ -1,0 +1,92 @@
+[
+ {
+  "name": "gap",
+  "what": "RP1: adjusted rest of the game, DREB% climbers minus OREB% climbers",
+  "value": 2.4,
+  "low": 0.78,
+  "high": 4.02,
+  "source": "code/climbers.py, run of 2026-12-31",
+  "allowed": 0.05,
+  "allowed_interval": 0.35
+ },
+ {
+  "name": "rest_oreb",
+  "what": "RP2: adjusted rest of the game, OREB% climbers",
+  "value": -2.06,
+  "low": -3.33,
+  "high": -0.72,
+  "source": "code/climbers.py, run of 2026-12-31",
+  "allowed": 0.05,
+  "allowed_interval": 0.3
+ },
+ {
+  "name": "rest_dreb",
+  "what": "RP3: adjusted rest of the game, DREB% climbers",
+  "value": 0.34,
+  "low": -0.69,
+  "high": 1.42,
+  "source": "code/climbers.py, run of 2026-12-31",
+  "allowed": 0.05,
+  "allowed_interval": 0.3
+ },
+ {
+  "name": "rise_O",
+  "what": "OREB% climbers: average rise in the percentage",
+  "value": 4.2,
+  "low": 3.8,
+  "high": 4.58,
+  "source": "code/climbers.py, run of 2026-12-31",
+  "allowed": 0.05,
+  "allowed_interval": 0.3
+ },
+ {
+  "name": "net_O",
+  "what": "OREB% climbers: average change in net rating, not adjusted",
+  "value": 0.56,
+  "low": -0.89,
+  "high": 1.97,
+  "source": "code/climbers.py, run of 2026-12-31",
+  "allowed": 0.05,
+  "allowed_interval": 0.3
+ },
+ {
+  "name": "second_O",
+  "what": "OREB% climbers: average change in second-chance points at that end, not adjusted, plus is good",
+  "value": 2.16,
+  "low": 1.88,
+  "high": 2.46,
+  "source": "code/climbers.py, run of 2026-12-31",
+  "allowed": 0.05,
+  "allowed_interval": 0.3
+ },
+ {
+  "name": "rise_D",
+  "what": "DREB% climbers: average rise in the percentage",
+  "value": 3.2,
+  "low": 2.89,
+  "high": 3.5,
+  "source": "code/climbers.py, run of 2026-12-31",
+  "allowed": 0.05,
+  "allowed_interval": 0.3
+ },
+ {
+  "name": "net_D",
+  "what": "DREB% climbers: average change in net rating, not adjusted",
+  "value": 2.25,
+  "low": 1.02,
+  "high": 3.26,
+  "source": "code/climbers.py, run of 2026-12-31",
+  "allowed": 0.05,
+  "allowed_interval": 0.3
+ },
+ {
+  "name": "second_D",
+  "what": "DREB% climbers: average change in second-chance points at that end, not adjusted, plus is good",
+  "value": 1.47,
+  "low": 1.23,
+  "high": 1.66,
+  "source": "code/climbers.py, run of 2026-12-31",
+  "allowed": 0.05,
+  "allowed_interval": 0.3
+ }
+]

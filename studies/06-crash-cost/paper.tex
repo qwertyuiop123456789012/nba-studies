@@ -1,0 +1,297 @@
+% Paper B of the rebounding series. Build from the repo root:
+%     python3 studies/06-crash-cost/code/figures.py && tectonic studies/06-crash-cost/paper.tex
+\documentclass[11pt,letterpaper]{article}
+\input{../_template/journal/journal.tex}
+\renewcommand{\repo}{https://github.com/qwertyuiop123456789012/nba-studies}   % the public repository; journal.tex gives the private working one
+\newcommand{\bg}[1]{\href{\repo/blob/main/rebounding/background/B-crash-background.pdf}{Background~B, #1}}
+\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+\papertitle{Before the Shot Falls: The Benefits and Costs of Crashing~the~Offensive~Glass}{Before the Shot Falls}{Version 1.0, January 1, 2027. Not submitted or peer reviewed.}{Code, the locked analysis plan and all results are in the folder \texttt{studies/06-crash-cost} of \url{\repo}. Supplementary analyses are in \href{\repo/blob/main/rebounding/background/B-crash-background.pdf}{Background~B}, and definitions and data checks are in \href{\repo/blob/main/rebounding/background/0-data-and-definitions.pdf}{Background~0}.}
+
+\begin{abstract}
+Players who crash the offensive glass leave before the outcome of the shot is known, but the value of crashing has usually been measured on missed shots alone. Missed shots omit part of the cost: when the shot goes in, the crashing players are equally far from their own basket and there is no rebound to win. This paper measures the trade-off on makes and misses together. Camera positions for all ten players are matched to play-by-play for 37,398 jump shots in 631 NBA games from the first half of 2015--16. Points are counted through the end of the opponent's next possession, and shots are compared given the players' locations, speeds and the game situation at release. The analysis was specified before positions were linked to rebounds or points. An additional teammate crashing was associated with 8.5 more offensive rebounds per 100 misses (95\% confidence interval, 7.3 to 9.6) and with 5.5 more net points per 100 jump shots (2.9 to 8.1). Second-chance scoring contributed 6.8 points, and additional opponent scoring offset 1.2 ($-1.0$ to 3.6). Opponents did score more in the first seven seconds of that possession (1.7; 0.8 to 2.5), a division not prespecified for all shots combined. After made shots, no additional opponent scoring was detected, although the interval allows as many as 4.2 points per 100 makes. Estimates were positive for the first and second crashing teammate and inconclusive for a third. Crashing was not randomly assigned, and the data are a decade old.
+\end{abstract}
+
+\section{Introduction}
+With a minute remaining in the fourth quarter on October 28, 2015, Oklahoma City led San Antonio by two points and Kevin Durant attempted a three-pointer. While the ball was in the air, Russell Westbrook ran in from the right corner and Steven Adams stepped in from the edge of the lane. The shot missed, Serge Ibaka, who had not crashed, was credited with the rebound, and four seconds later Westbrook made a three-pointer. One week later, with 68 seconds left and Golden State trailing the Los Angeles Clippers by one, Stephen Curry attempted a three-pointer, and Harrison Barnes and Draymond Green ran toward the rim. Curry's shot went in. There was no rebound to win, and both players were within 14 feet of the basket when they needed to retreat (Figure~\ref{fig:open}). They recovered in time and the Clippers did not score, but once the shot went in, the run could no longer pay off.
+
+\begin{figure}[t]
+  \centering\Fig{opening}
+  \caption{Two crashes with different outcomes.}\label{fig:open}
+  \notes{Lines trace each player's measured path from the instant the shot left the shooter's hand until the ball reached the rim, \val{flight a} seconds later in both panels. Filled and open circles show positions when the ball arrived, and a cross marks the location of the shot. A teammate is coded as crashing if he finished within 8 feet of the basket, or moved at least 5 feet closer and finished within 18 feet (Section~\ref{sec:went}). Positions come from 2015--16 SportVU tracking. The basket is at the bottom, so the offense's right is on the left of each panel. The plays illustrate the design and were not selected at random. Panel (b) was chosen by name from 15 three-pointers made in the last three minutes of a fourth quarter, with the score within five points, two teammates crashing from beyond 8 feet, and no stoppage before the next play. Barnes and Green were level with their teammates when the ball was inbounded.}
+\end{figure}
+
+For the players involved, these were the same decision. An offensive player must choose between pursuing the rebound and retreating on defense while the ball is still in flight. The benefit of crashing exists only if the shot misses. The cost, a defense with fewer players back, can arise whether it misses or not. An evaluation restricted to missed shots therefore records the whole benefit and only part of the cost. Among the jump shots studied here, 38 percent were made.
+
+Made shots also have value for measurement. After a miss, an additional crashing player can raise the probability of an offensive rebound and weaken the transition defense at the same time, and the two consequences are difficult to separate. After a make there is no rebound to win, so a difference in the opponent's next possession cannot come from players choosing recoverable misses, although other reasons for crashing may still affect it. This paper therefore estimates the cost separately on makes and misses, and then asks whether one more crashing teammate is associated with more points, net of those conceded.
+
+One additional crashing teammate was associated with 5.5 more net points per 100 jump shots \CI{2.9}{8.1}. Opponents scored more in the first seven seconds of their next possession. Over the full possession, however, the estimated cost was 1.2 points per 100 jump shots, compared with a second-chance benefit of 6.8 (components are rounded).
+
+The paper makes two contributions. It accounts for crashing on made and missed shots alike and follows both to a common endpoint, and it uses made shots to estimate the defensive cost where no rebound is available.
+
+\section{Background}
+\subsection{The crash decision}
+The cost of crashing may depend on where a player starts. Players already near the basket can contest the rebound without running toward it, although they have farther to go on defense. Guards and wings start farther out: those in the corners provide spacing and have the longest run back, while those above the three-point line are usually the first line of transition defense.
+
+Defenses also respond. \citet{katz} notes that additional crashers keep more defenders near the basket to box out, and those defenders cannot leave early to run. The number of crashing teammates therefore affects both teams' positions. In this paper, defensive responses that follow a crash are treated as part of its effect and are not held fixed.
+
+Crashing has become more common in recent seasons. \citet{katz} reports that teams in the 2025--26 season sent three or more players about twice as often as three years earlier. The same article describes coaches who take different approaches to the defensive risk. The present data come from 2015--16, after the league's offensive rebounding rate had begun to fall, and describe an earlier period.
+
+\subsection{Previous research}
+The closest study is \citet{wiens}, who used tracking data from 233 games in 2011--12 and 6,521 missed jump shots. They found that crashing gave opponents better early opportunities but remained worthwhile on balance. Their analysis used missed shots only. It also ended the accounting one possession earlier after an offensive rebound than after a defensive rebound, which credits each offensive rebound with roughly one extra possession. Here every shot is followed to the end of the opponent's next possession.
+
+Research at the team level has found that teams that crash more often allow more early shots \citep{partnow}, and that the five teams that had pursued offensive rebounds most over two seasons ranked around 19th or 20th in transition defense \citep{lowe16}. Studies that observe only who secured the rebound disagree. \citet{lowe13} questioned whether offensive rebounding harms transition defense, \citet{doyle} found an association that weakened over time, and \citet{nation} found a cost only when total rebounding was held fixed. An analysis of three-point attempts in 2018--19 described crashing as a losing investment for the league as a whole, without reporting an estimate or an interval \citep{squared}. \citet{maheswaran14} divided rebounding into positioning, hustle and conversion, and their crash phase, from release until the ball reaches the rim, is the window used here. More recently, \citet{skillcorner} identified crashing players on every shot in men's college games, including makes, and named the defensive cost as a subject for further work. I did not find an earlier study that uses made shots to estimate that cost. This statement rests on searches of the web and of 136 Sloan conference papers, not on an exhaustive review of journals.
+
+\section{Data}
+\subsection{Sources}
+During 2015--16, cameras in each NBA arena recorded the location of the ball and all ten players 25 times per second. A public archive contains 636 games played through January 23, 2016 \citep{sportvu}, of which 631 are usable. I found no later public source with the position of every player. Possession outcomes come from NBA.com play-by-play for the same games \citep{nbapbp}. Aggregated play by play, 632 of the 635 games checked reproduce the box score exactly, and three differ by one free throw.
+
+The two sources record different parts of a rebound. On the Durant miss, Ibaka and Adams both reached the ball. The play-by-play credits the rebound to Ibaka. The cameras record only locations, and they show Adams closer at the moment the scorer logged the rebound and Ibaka closest half a second later. The team that recovers the ball is therefore always taken from play-by-play, and crashing is always taken from the cameras. A miss counts as an offensive rebound whenever the shooting team recovers the ball, including rebounds credited to the team and not to an individual. The offensive rebounding percentage is then
+\begin{equation}
+  \mathrm{OREB\%}=100\times\frac{\text{offensive rebounds}}{\text{offensive rebounds}+\text{opponent defensive rebounds}},
+\end{equation}
+and an estimate of ``8.5 offensive rebounds per 100 misses'' is equivalent to 8.5 percentage points of this rate, calculated on the jump shots in the sample.
+
+\subsection{Sample}
+The sample consists of jump shots listed at 15 to 30 feet. The lower limit follows \citet{wiens}, and the upper limit is added here. Closer attempts are in the air for less time, which makes a crash harder to distinguish from position already held, and the results do not apply to them. Because official scorers log shots late, by about two seconds in the median game, release and arrival are measured from the ball's path. The median shot is in the air for 1.1 seconds. Made shots with a foul, garbage time, and shots in the final 24 seconds of a period are excluded, the last because there may be no next possession. Garbage time is the fourth quarter with a lead of 25 or more and over 9 minutes left, 20 or more with 6 to 9 left, or 15 or more with under 6 left. These exclusions leave 42,128 jump shots. The cameras follow 37,398 of them completely, comprising 22,901 misses and 14,497 makes. Blocked shots and air balls never reach the rim and are not covered, so misses are lost somewhat more often than makes. The estimates are reweighted for that difference in Section~\ref{sec:method}. \href{\repo/blob/main/rebounding/background/0-data-and-definitions.pdf}{Background~0} documents each exclusion.
+
+\subsection{Identifying a crashing player}
+\label{sec:went}
+A teammate of the shooter is coded as crashing if, when the ball reaches the rim, he is within 8 feet of the basket, or if he has moved at least 5 feet closer since release and is within 18 feet. The shooter is excluded, so the number of crashing teammates, $n$, ranges from zero to four. A player who is already near the basket and stays there is included, and his starting distance enters the controls. About 38\% of the players coded as crashing were within 8 feet at release, so Section~\ref{sec:checks} also reports an estimate restricted to players who came from farther out.
+
+The thresholds were chosen without reference to outcomes. Claude, the AI system that wrote the code, labeled 100 shots from drawings that concealed the result, the rebounder and all names. The thresholds were selected on 50 of these shots, where the coding agrees with 97.5\% of the labels, and it agrees with 95.5\% on the remaining 50. Coding every teammate as not crashing would agree with about 74\% of these labels.
+
+After the results were known, I labeled the same 100 shots without seeing the earlier labels or the coding, although I had been told how often those two agreed. The coding agrees with 92.0\% of my 400 player labels (95\% CI, 89.5 to 94.5), compared with 67\% for coding every teammate as not crashing, and it gives the same number of crashing teammates on 71 of the 100 shots. It is stricter than I was: of the 32 disagreements, 29 are players whom I labeled as crashing and the coding did not. With a crash zone of 10 feet, a planned alternative, agreement rises to 95.0\% (93.0 to 97.0), and the net estimate is nearly unchanged (Appendix Table~\ref{tab:all}). Both sets of labels describe the tracking data and have not been compared with film.
+
+Teams averaged 1.07 crashing teammates per jump shot. No teammate crashed on 24\% of shots, one on 49\%, two on 24\%, and three or four on 3\%. Team averages ranged from 0.81 for New Orleans to 1.37 for Oklahoma City.
+
+\section{Empirical framework}
+\label{sec:method}
+\subsection{Accounting for both outcomes}
+Figure~\ref{fig:frame} shows the sequence of events. At release, the analyst observes the shot, the positions and speeds of the players, and the state of the game, collected in $x$. While the ball is in the air, $n$ teammates crash. The shot then misses or goes in. Let $R_i$ denote the points that the shooting team scores on the remainder of the same possession after shot $i$, and $C_i$ the points that the opponent scores on the possession that follows. The net outcome is
+\begin{equation}
+  y_i = R_i - C_i ,\qquad R_i=0 \text{ if the shot is made.}\label{eq:y}
+\end{equation}
+Points from the shot itself are excluded because they are common to every choice of $n$ once the shot is in the air. A possession continues through an offensive rebound and ends when the opponent gains the ball, a shot is made, or the period ends. Every shot is thus followed to the same endpoint, regardless of which team secures the rebound.
+
+\begin{figure}[t]
+  \centering\Fig{framework}
+  \caption{Timing of the crash decision and the outcomes that follow.}\label{fig:frame}
+  \notes{After a miss, crashing can change both second-chance points and the opponent's next possession. After a make, only the opponent's next possession can change. Shares of misses and makes refer to all 42,128 eligible jump shots, including those the cameras did not follow.}
+\end{figure}
+
+\subsection{Specification}
+Misses and makes are analyzed separately. For each outcome $z\in\{R,C\}$ and each shot result $s\in\{\text{miss},\text{make}\}$, the specification is
+\begin{equation}
+  z_i=\beta^{z}_{s}\,n_i+x_i'\gamma^{z}_{s}+\alpha^{z}_{s,\mathrm{off}(i)}+\delta^{z}_{s,\mathrm{def}(i)}+\varepsilon^{z}_i ,\label{eq:reg}
+\end{equation}
+estimated by least squares with one observation per shot, where $\alpha$ and $\delta$ are fixed effects for the shooting and defending teams. The same specification is used for rebounds and for points in the first seven seconds, and, with $n$ as the outcome and the shot result in its place, for the comparison of makes and misses. Estimates by number of crashing teammates replace $n$ with an indicator for each step. The coefficient $\beta^{z}_{s}$ is the difference in points associated with one additional crashing teammate, among shots with the same observed conditions at release. The controls $x_i$ include:
+\begin{itemize}
+  \item shot distance and location, two- or three-point attempt, time in the air and shot-clock range;
+  \item the distance from the basket of each teammate and each defender, ordered from nearest to farthest, and the number of teammates within 8 feet;
+  \item each teammate's speed toward the basket before release, and whether a defender stood in his path (definitions are in Background~B);
+  \item period, time remaining, score margin and its square, home court, and the number of centers on each side.
+\end{itemize}
+Positions after release are not controlled for, because a defender who follows a crashing player into the lane is part of what crashing changes.
+
+The quantity of interest weights the two results by their frequency. With $q$ the share of eligible jump shots that miss,
+\begin{align}
+  V &= \underbrace{\vphantom{\big(}q\,\beta^{R}_{\mathrm{miss}}}_{\text{second-chance benefit}}-\underbrace{\big[\,q\,\beta^{C}_{\mathrm{miss}}+(1-q)\,\beta^{C}_{\mathrm{make}}\big]}_{\text{opponent scoring cost}},\qquad q=\val{q}. \label{eq:V}
+\end{align}
+$V$ is the change in net points per jump shot associated with one more crashing teammate, and it is reported per 100 jump shots. It is the quantity relevant to a coach's decision, since the decision cannot be conditioned on the result of the shot. The term $(1-q)\,\beta^{C}_{\mathrm{make}}$ is the component that an analysis of missed shots omits.
+
+\subsection{Interpretation}
+\label{sec:ident}
+Equation~\eqref{eq:V} defines $V$ from the regression coefficients. Reading $V$ as the effect of sending another player requires two further assumptions. The first is that players do not respond to the result of the shot before the ball arrives. It is examined directly in Section~\ref{sec:timing}, by testing whether $n$ differs between makes and misses. The second is that, given $x_i$ and the team effects, the number of crashing teammates is unrelated to other determinants of the outcome. The data cannot verify this assumption. A player may crash because he sees an opening that the controls do not capture, and he would then do so on makes and misses alike. Section~\ref{sec:tip} measures how much selection of this kind would be needed to overturn the result.
+
+Made shots help with one part of this problem. No rebound is available after a make, so $\beta^{C}_{\mathrm{make}}$ cannot be affected by crashing players choosing the misses they are likely to recover. It can still be affected by other forms of selection, such as crashing more often against slow opponents. It is also a cost specific to made shots, after which the opponent must inbound the ball. The cost following a defensive rebound is estimated separately.
+
+\subsection{Criteria and inference}
+The question, the sample, equation~\eqref{eq:reg}, the decision criteria and the sensitivity analyses in Section~\ref{sec:checks}, except where noted, were recorded and locked before positions were linked to rebounds or points. $V$ was to be classified as positive only if its entire 95\% confidence interval exceeded zero. An interval that included zero would be classified as approximately break-even if it lay within $\pm3$ points per 100 jump shots, and as inconclusive otherwise.
+
+Confidence intervals are percentile intervals from 2,000 bootstrap samples. Entire games are resampled, and separately the 30 shooting teams, and the wider interval is reported; $q$ is held fixed. Simulations conducted before the analysis indicated 74\% power to detect a true $V$ of 3 points per 100 jump shots, slightly below the conventional 80\%. The estimates proved noisier than the simulations assumed, and the chance of detecting a $V$ of that size was closer to 62\%. For made shots alone, the cost had to be about 4.6 points per 100 makes to be detected with 80\% power.
+
+The controls for speed and path, and the analysis in Section~\ref{sec:tip}, address the possibility that players crash because a path is open.
+
+\section{Results}
+\subsection{Crashing on made and missed shots}
+\label{sec:timing}
+The design requires that players commit before they know whether the shot is good. Conditional on the controls, the number of crashing teammates was nearly identical on made and missed shots, with a difference of $-0.002$ players \CI{-0.015}{0.011}. This is within the prespecified tolerance of 0.05, although the comparison had been seen before the plan was locked (Section~\ref{sec:discussion}). Figure~\ref{fig:raw} shows the same pattern in the unadjusted data. Offensive rebounding increased steadily with the number of crashing teammates, from 7.8 to 41.1 per 100 misses, while the opponent's average on the next possession changed little except in the small group of misses with three or four crashers.
+
+\begin{figure}[t]
+  \centering\Fig{balance}
+  \caption{Unadjusted averages by number of crashing teammates.}\label{fig:raw}
+  \notes{Panel (a) gives the distribution of crashing teammates separately for 22,901 misses and 14,497 makes; the two nearly coincide. Zero, one, two, and three or four teammates crashed on \val{shots 0}, \val{shots 1}, \val{shots 2} and \val{shots 3} shots. Panels (b) and (c) report group means, and the vertical axis in panel (c) begins at 0.8. Vertical lines are 95\% intervals that treat shots as independent and are descriptive only.}
+\end{figure}
+
+\subsection{Net value}
+\begin{table}[t]
+  \caption{Association of one additional crashing teammate with rebounds and points}\label{tab:main}
+  \small
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrll@{}}
+    \toprule
+    Outcome & Estimate & 95\% CI & Prespecified verdict \\
+    \midrule
+    \rowsfrom{\figdata/tab-main.tex}
+    \bottomrule
+  \end{tabular*}
+  \notes{37,398 jump shots (22,901 misses and 14,497 makes), 631 games, 2015--16. Least-squares estimates of equation~\eqref{eq:reg} with the controls listed in Section~\ref{sec:method} and fixed effects for the shooting and defending teams. Confidence intervals are the wider of bootstraps by game and by shooting team. The first three rows are the prespecified hypotheses, and the first is the primary comparison. The last row is the difference in the number of crashing teammates. An interval end shown as $-$0.0 is slightly below zero.}
+\end{table}
+
+An additional player crashing the offensive glass was associated with an increase of 8.5 offensive rebounds per 100 missed jump shots \CI{7.3}{9.6}. Across makes and misses together, net scoring was 5.5 points higher per 100 jump shots \CI{2.9}{8.1} (Table~\ref{tab:main}).
+
+\begin{figure}[t]
+  \centering\Fig{ledger}
+  \caption{Benefits and costs of one additional crashing teammate.}\label{fig:ledger}
+  \notes{Both panels are expressed per 100 jump shots, makes and misses combined, on the same scale. In panel (a) each bar begins where the previous one ends, and opponent points enter negatively; the unrounded components sum to $V$. Panel (b) divides the total opponent cost by time elapsed in the opponent's next possession, and positive values are costs. Horizontal lines are 95\% confidence intervals for each component, drawn around the end of its bar in panel (a), so a component's interval includes zero when it reaches the start of its bar.}
+\end{figure}
+
+Teams attempted about 33 eligible jump shots per game. Applied to every one of them, the estimate corresponds to about 1.9 points per game (1.0 to 2.7). That is an extrapolation, since defenses would respond if another player crashed on every shot. Oklahoma City and New Orleans, at the two ends of the observed range, differed by 0.56 crashing teammates per shot, or about one point per game.
+
+\subsection{Decomposition}
+\label{sec:ledger}
+Figure~\ref{fig:ledger}(a) separates the net estimate into the components of equation~\eqref{eq:V}. Second-chance scoring contributed 6.8 points per 100 jump shots (5.5 to 8.0). Additional opponent scoring after misses offset 0.9 of these points and additional scoring after makes offset 0.3. Neither cost is statistically distinguishable from zero. Their sum is 1.2 points, with an interval from $-1.0$ to 3.6. The upper end of that interval is a little more than half of the estimated second-chance benefit.
+
+The cost that could be detected came early in the opponent's possession. Following a miss, one additional crashing teammate was associated with 2.3 more opponent points per 100 misses in the first seven seconds of the next possession (1.0 to 3.5). Following a make, the early estimate was 0.6 per 100 makes, with an interval from $-0.03$ to 1.4. For all jump shots together the corresponding estimate is 1.7 (0.8 to 2.5), shown in Figure~\ref{fig:ledger}(b). Over the remainder of the possession the estimate is $-0.4$ ($-2.5$ to 1.8). Early opportunities may partly replace scoring that would have occurred later in the possession, but the interval does not establish this, and this division is exploratory for all shots combined. The early cost is in any case smaller than the second-chance benefit.
+
+\begin{figure}[t]
+  \centering\Fig{steps}
+  \caption{Estimates by number of crashing teammates.}\label{fig:steps}
+  \notes{Change associated with each additional crashing teammate, estimated in a single model with separate terms for each step, on a common vertical scale. Vertical lines are 95\% confidence intervals.}
+\end{figure}
+
+\subsection{Number of crashing teammates}
+The average association conceals possible differences between the first and later crashing players. Figure~\ref{fig:steps} reports separate estimates. The first was associated with 6.7 net points per 100 jump shots (3.1 to 10.2) and the second with 6.5 (2.6 to 10.2). For a third or fourth, the estimate is $-2.6$, with an interval from $-11.3$ to 5.4. Only 3\% of shots had three or more crashing teammates, and the available evidence does not establish whether a third contributes or subtracts value. The separate estimates do not identify an optimal number, which would also depend on which players crash and how the opponent responds.
+
+No teammate crashed on 24\% of jump shots. If the association for the first crashing teammate reflected an effect of crashing, these shots would be a place to look for unused value, although players may have stayed back because a crash was unlikely to succeed. The share also depends on the coding. On the 100 labeled shots the coding finds no crashing teammate on 24 and my labels on 14, and with a crash zone of 10 feet the share in the full sample is 17\%.
+
+\begin{figure}[t]
+  \centering\Fig{checks}
+  \caption{Net points per additional crashing teammate under alternative specifications.}\label{fig:checks}
+  \notes{Horizontal lines are 95\% confidence intervals, and the dashed line marks the primary estimate. Filled markers denote prespecified analyses. The open marker denotes an exploratory analysis added after the primary result was known. It predicts crashing from a player's other games, both earlier and later. The crash zone is the distance from the basket within which any teammate is counted as crashing, and the approach is the minimum distance moved toward it.}
+\end{figure}
+
+\subsection{Sensitivity analysis}
+\label{sec:checks}
+Figure~\ref{fig:checks} reports $V$ under alternative definitions, specifications and samples. Every planned estimate in the figure is positive, with an interval that excludes zero. Two other planned estimates do include zero and are reported elsewhere: the third or fourth crasher (Figure~\ref{fig:steps}) and players who retreated, discussed below. Appendix Table~\ref{tab:all} gives the accompanying estimates for rebounds and for the opponent's possession after makes.
+
+Three of these analyses bear on the main threats to interpretation. The first measures crashing 0.6 seconds after release, when the ball is still rising or near its highest point. It counts players who had moved at least 2.5 feet closer by then and omits those who were already near the rim and stayed. The estimate falls to 4.0 (1.7 to 6.2) and the rebounding estimate to 5.4 per 100 misses. The decline may reflect players who read the flight of the ball, the narrower definition, or both. The second compares each team only with itself within the same game and gives 5.4. The third holds fixed the identities of the players on both sides and gives 5.2, which suggests that stable differences between players do not account for the result.
+
+The estimates were similar for centers, 5.2 (1.6 to 8.8), and for other players, 5.7 (2.8 to 8.6), so the association is not confined to centers.
+
+Two further analyses address the choice itself. Retreating, coded as moving at least 5 feet away from the basket and finishing more than 25 feet from it, was associated with 0.5 net points per 100 jump shots, with an interval from $-3.3$ to 4.2. An exploratory analysis replaced observed crashing with a prediction from each player's tendency to crash in \emph{other} games, which cannot depend on an opening visible on a particular shot. Those games include later ones, so this analysis uses information that was not available when the shot was taken. The rebounding estimate was similar, at 9.4 per 100 misses (4.4 to 14.3), while the estimate for $V$ was 6.8 with an interval from $-5.3$ to 18.5. The estimate for $V$ is too imprecise to support or contradict the main result, and the analysis does not separate crashing from skill, since players who crash often may also be better rebounders.
+
+\subsection{Selection into crashing}
+\label{sec:tip}
+The main remaining concern is that players crash when they have an unobserved advantage. Some of the additional rebounds might then have been won without the crash. To assess how much bias would be required, suppose that a number $k$ of the additional rebounds per 100 misses are spurious in this sense. On these jump shots, a miss recovered by the shooting team was followed by 1.16 more net points than one recovered by the opponent, so removing each spurious rebound lowers $V$, per 100 jump shots, by $1.16\,q$. The number that would reduce the lower confidence limit $\underline{V}$ to zero is
+\begin{equation}
+  k^{*}=\frac{\underline{V}}{1.16\,q}=4.0 ,
+\end{equation}
+or nearly half of the estimated 8.5. Reducing the point estimate itself to zero would require 7.7. The result was to be described as fragile if $k^{*}$ were below 2. With the narrower early measure of crashing, $k^{*}$ is 2.4, close to that threshold. Selection would thus have to account for a substantial share of the rebounding association to change the primary conclusion, but for less under the early measure. The calculation does not show that selection is absent, and it considers only rebounds that would have been won anyway, not other differences between the shots.
+
+\section{Exploratory extensions}
+\label{sec:explore}
+The analyses in this section were conducted after the primary result was known. They were not part of the original plan, and their results should be treated as hypotheses for other data. Complete tables are in Background~B, except for timeouts, which are in the study folder.
+
+\subsection{Starting location}
+Players close to the basket crash on most shots and players on the perimeter seldom do (Figure~\ref{fig:spots}). A teammate who was within 8 feet at release was coded as crashing 88\% of the time, compared with 12\% in the corners and 7\% above the corners. When corner players did crash, the estimates were 7.2 additional offensive rebounds per 100 misses (4.8 to 9.7) and 6.6 net points per 100 jump shots (0.9 to 11.9). The estimates for players starting within 8 feet and above the corners have intervals that include zero. The four estimates are not distinguishable from one another and do not support a ranking. Corner players crash rarely, however, and may do so when conditions are favorable.
+
+\begin{figure}[t]
+  \centering\Fig{spots}
+  \caption{Crashing by starting location (exploratory).}\label{fig:spots}
+  \notes{Areas are defined by position at release: within 8 feet of the basket, 8 to 20 feet, the corners (beyond 20 feet, within 9 feet of the basket along the length of the court, and more than 18 feet to the side), and the remaining area (above the corners). Panel (a) gives the share of teammates starting in each area who crashed and the number observed there; the corners are combined (\val{corner n} observations). Panel (b) gives estimates of $V$ from one model with a separate count of crashing teammates for each area, with 95\% confidence intervals.}
+\end{figure}
+
+\subsection{Transition opponents and player workload}
+Crashing should cost more against opponents who exploit an unbalanced defense. To examine this possibility, each opponent was rated by its points in the first seven seconds of possessions that began with a defensive rebound or a made basket, using only games played before the shot in question. Table~\ref{tab:who} reports estimates by third of this rating. The early cost was 2.2 points per 100 jump shots against the strongest third and 1.5 against the weakest. The difference, 0.6 before rounding, has an interval from $-1.4$ to 2.6, and the difference over the full possession is $-0.3$ ($-4.2$ to 3.7). The data neither confirm nor exclude a larger cost against strong transition teams. Against the strongest third, the estimate of $V$ remained positive, at 5.2 (1.4 to 8.9).
+
+\begin{table}[t]
+  \caption{Estimates by opponent and by characteristics of the crashing player (exploratory)}\label{tab:who}
+  \footnotesize
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrlrlrl@{}}
+    \toprule
+    & \multicolumn{2}{c}{Net points, $V$} & \multicolumn{2}{c}{Cost, first 7 seconds} & \multicolumn{2}{c}{Cost, full possession} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+    & Est. & 95\% CI & Est. & 95\% CI & Est. & 95\% CI \\
+    \midrule
+    \rowsfrom{\figdata/tab-who.tex}
+    \bottomrule
+  \end{tabular*}
+  \notes{Points per 100 jump shots for one additional crashing teammate. Each panel is a separate set of models. Ratings use earlier games only, and running in the previous three minutes is measured within the game. Crashing players without a rating (6\% for speed, 25\% for recent running and 30\% for crash frequency) enter as a separate category, so the panels cover different sets of shots. An interval end shown as $-$0.0 is slightly below zero. Transition ratings are from ESPN play-by-play.}
+\end{table}
+
+Crashing also requires running, and its value might be limited to players who already cover a great deal of ground. None of the three divisions in Table~\ref{tab:who} shows a difference in $V$ that excludes zero. Players with below-median speed were associated with 2.8 more offensive rebounds per 100 misses than faster players (1.0 to 4.7), possibly because many are big men. Relative to shots on which he stayed back, a crashing player ran 9.3 additional feet in the 12 seconds after release (9.0 to 9.7), and 16.4 if he began more than 20 feet from the basket (15.7 to 17.0). No later decline in net scoring was detected after recent crashes, but these measures record distance and not effort, and they cannot describe fatigue over a season. Details are in \bg{Sections 6 and 7}.
+
+\subsection{Timeouts after made shots}
+\label{sec:timeouts}
+A timeout immediately after a made shot allows the defense to reset, so those shots could conceal part of the cost of crashing. A separate plan, written after the main results and the number of timeouts were known, repeated the estimate without them. A timeout charged to the opponent came within two seconds of game time, before the next play, after 810 of the 14,497 made shots, or 5.6\%. Some may have been mandatory television timeouts, which are also charged to a team. Without these shots the estimated cost is 0.0 points per 100 makes \CI{-3.4}{3.6}. The change, $-0.8$, has an interval from $-1.6$ to 0.04, so a fall of 1 point, the smallest change treated as important, can be neither established nor excluded, while a rise of that size is excluded. The estimate fell, whereas concealment would be expected to raise it.
+
+These estimates do not replace the original one. Timeouts are called after the shot, possibly in response to it, so the remaining shots are a selected sample. All nine secondary comparisons moved in the direction favorable to crashing, and three had intervals that exclude zero: omitting later timeouts as well, which also discards slow possessions and keeps quick scores; repeating the comparison without the end of games; and, for $V$, also omitting similar stoppages after missed shots.
+
+Timeouts were related mainly to the score and the period. They followed 10.7\% of made shots in the fourth quarter (9.6 to 11.7) and 3.2\% in the first (2.6 to 3.7), and were more common when the shooting team was ahead. They were not clearly related to crashing: one additional crashing teammate was associated with a change of $-0.5$ percentage points \CI{-1.2}{0.3}.
+
+\section{Discussion}
+\label{sec:discussion}
+The estimates indicate that, in the first half of 2015--16, the offensive benefit of an additional crashing teammate exceeded the measured defensive cost, and that including made shots did not reverse the conclusion that \citet{wiens} reached from misses alone. After made shots the estimated cost was 0.8 points per 100 makes, and the interval includes values up to 4.2. The study could reliably detect only a cost of about 4.6, so a smaller one of practical importance cannot be excluded.
+
+These are associations between players' own choices and subsequent scoring, and they do not show what would happen if a coach required additional players to crash on every shot. The analysis also begins once the shot is in the air, so it omits any cost in spacing from positioning a player to reach the glass.
+
+I regard the direction of the result as better supported than its size. The average benefit is positive under every alternative definition and sample in Figure~\ref{fig:checks}, and the first and second crashing teammates have similar estimates, but players may recognize opportunities that the controls do not capture. I would favor selective and aggressive pursuit of offensive rebounds, and I would not expect a standing instruction to send one more player to add 5.5 points per 100 jump shots, particularly in the current league.
+
+With those qualifications, the findings bear on how the practice is evaluated. A crash that leads to an opponent's layup is easy to see on film. That part of the cost is measurable here, in the first seven seconds of the opponent's possession. A complete evaluation would weigh it against second-chance points that are less easily attributed to the player who crashed, and it would include the shots that went in. Teams with current tracking data could apply the same accounting to their own possessions, beginning with the shots on which no teammate crashes and with players stationed in the corners.
+
+League offensive rebounding was about 29\% of misses through 2012--13, fell to 26.7\% in 2015--16 and 25.3\% in 2020--21, and has since increased \citep{dee}. The estimates come from that decline and do not test whether teams had retreated too far. They also do not show whether additional crashing remains valuable now that it is more common and defenses may have adapted to it.
+
+\subsection*{Limitations}
+Selection into crashing is the most important limitation. The controls describe conditions at release, and the analysis in Section~\ref{sec:tip} measures the bias needed to change the conclusion, but neither substitutes for random assignment. Crashing is also measured when the ball reaches the rim, so some players may respond to its flight. The estimate based on earlier movement is smaller, 4.0, and its margin against selection is narrower ($k^{*}=2.4$).
+
+The sample covers half of one season and is restricted to jump shots that reach the rim. Layups, blocked shots and air balls are excluded. Scoring beyond the opponent's next possession is not counted, and fouls committed in pursuit of a rebound enter only through the points that follow within that window.
+
+Stoppages also affect the estimated cost, and omitting the shots that precede them does not solve the problem (Section~\ref{sec:timeouts}).
+
+Several matters of procedure should be disclosed. Before the plan was locked, a test run on shuffled outcomes inadvertently displayed the actual comparison of crashing on makes and misses. It revealed nothing about rebounds or points, and the tolerance for that comparison was not changed afterward. The threshold for describing the result as fragile was tightened after the display and before the lock, in response to the AI review. The sensitivity analyses were first run with 400 bootstrap samples in place of the planned 2,000 and were then repeated in full, with no change in any verdict. In the specification with player fixed effects, only players observed on at least 300 shots, about 90\% of appearances, received an individual effect, a threshold that the plan did not state. Before the results were known, Claude predicted 6 additional rebounds per 100 misses, a net association near 2 points per 100 jump shots, and an inconclusive verdict. The estimates exceeded those predictions.
+
+\section{Conclusion}
+Judged on makes and misses together, one more crashing teammate was associated with 5.5 more net points per 100 jump shots (2.9 to 8.1) in 631 games from 2015--16. Made shots, which show the defensive cost without a possible rebound, revealed no cost large enough to detect (0.8 points per 100 makes; $-2.3$ to 4.2), although opponents did score more in the first seven seconds after all jump shots combined. Players chose when to crash, so these figures are not the effect of an instruction to do so. Two questions remain open: whether a third crashing player adds value, which these data are too sparse to answer, and whether the balance holds now that crashing is more common and defenses may have adjusted.
+
+\appendix
+\section{Complete estimates}
+Table~\ref{tab:all} reports every planned specification and the one without early timeouts. Two further comparisons were planned. Following a defensive rebound, one additional crashing teammate was associated with 1.7 more opponent points per 100 possessions ($-1.3$ to 4.9). The cost after makes differed from the cost after defensive rebounds by $-0.8$ ($-5.2$ to 3.4). Both intervals include zero.
+
+\begin{table}[H]
+  \caption{Estimates for one additional crashing teammate under alternative specifications}\label{tab:all}
+  \footnotesize
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrlrlrl@{}}
+    \toprule
+    & \multicolumn{2}{c}{Net points, $V$} & \multicolumn{2}{c}{Offensive rebounds} & \multicolumn{2}{c}{Opponent points after makes} \\
+    & \multicolumn{2}{c}{per 100 jump shots} & \multicolumn{2}{c}{per 100 misses} & \multicolumn{2}{c}{per 100 makes} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+    Specification & Est. & 95\% CI & Est. & 95\% CI & Est. & 95\% CI \\
+    \midrule
+    \rowsfrom{\figdata/tab-all.tex}
+    \bottomrule
+  \end{tabular*}
+  \notes{Definitions follow Table~\ref{tab:main}. The rebounding outcome was not estimated with team-by-game fixed effects. The row for timeouts is exploratory (Section~\ref{sec:timeouts}), and the others were planned. The row for players retreating replaces the number of crashing teammates with the number who moved at least 5 feet away from the basket and finished more than 25 feet from it.}
+\end{table}
+
+\section*{Data, code and use of artificial intelligence}
+The analysis plan, code, results and reviews are available in the repository cited on the first page. Raw data are not redistributed, and scripts are provided to obtain them. The code and the text were produced with Claude (Anthropic) under my direction. While I was away, and at my request, Claude also approved the plan and prepared the first draft. I approved the plan myself after the results were known. I have since read the plan and the paper in full. I approved the plan for the analysis of timeouts before it was run. An independent AI reviewer rejected the main plan twice before accepting it. Its principal objection was that players may crash because a path is open. A separate AI agent reconstructed the main estimates from the plan alone. Its sample was slightly smaller (36,434 shots), and its estimate of $V$ was 5.6 points per 100 jump shots (3.1 to 8.3). Its estimated cost after makes was 0.1 points per 100 makes ($-3.2$ to 3.5), compared with 0.8 here. All nine quantities compared agreed within tolerances set before the reconstruction began, after the first results were known. Another agent rebuilt eleven quantities from the timeout analysis, using the same table of shots, and all agreed within tolerances set in the same way. No person has yet checked the code line by line.
+
+The articles and papers listed below were read in full, with the exception of \citet{lowe16}, which was read in part. \citet{katz}, \citet{skillcorner} and \citet{squared} were read in full by an AI agent.
+
+\begin{thebibliography}{99}
+\bibitem[Dee(2026)]{dee} Dee, L. (2026). The economics of the rebound. Unpublished working draft.
+\bibitem[Doyle(n.d.)]{doyle} Doyle, L. (n.d., about 2018). \href{https://nateduncannba.com/podcast-episodes/offensive-rebounding-transition-defense-evolving-tradeoff/}{The evolving tradeoff between offensive rebounding and transition defense}.
+\bibitem[Katz(2025)]{katz} Katz, F. (2025). \href{https://www.nba.com/news/the-athletic-nba-teams-are-crashing-boards-like-never-before-a-call-to-new-zealand-got-things-started}{NBA teams are crashing boards like never before. A call to New Zealand got things started}. \emph{The Athletic}, republished by NBA.com, December~9.
+\bibitem[Linou(n.d.)]{sportvu} Linou, K. (n.d.). \href{https://github.com/linouk23/NBA-Player-Movements}{NBA player movements}. SportVU tracking data for part of the 2015--16 season.
+\bibitem[Lowe(2013)]{lowe13} Lowe, Z. (2013). \href{https://grantland.com/the-triangle/party-crashers-debunking-the-myths-of-offensive-rebounding-and-transition-defense/}{Party crashers: debunking the myths of offensive rebounding and transition defense}. \emph{Grantland}.
+\bibitem[Lowe(2016)]{lowe16} Lowe, Z. (2016). \href{https://www.espn.com.au/nba/story/_/id/14505051/transition-defense-left-offensive-rebounds-cutting-room-floor}{Why are teams bored with boards?} \emph{ESPN}, January~5.
+\bibitem[Maheswaran et al.(2014)]{maheswaran14} Maheswaran, R., Chang, Y.-H., Su, J., Kwok, S., Levy, T., Wexler, A., and Hollingsworth, N. (2014). \href{https://www.sloansportsconference.com/research-papers/the-three-dimensions-of-rebounding}{The three dimensions of rebounding}. \emph{MIT Sloan Sports Analytics Conference}.
+\bibitem[Nation(2018)]{nation} Nation, J. (2018). \href{https://fansided.com/2018/07/31/nylon-calculus-updated-math-transition-defense}{The (updated) math of transition defense}. \emph{Nylon Calculus}, July~31.
+\bibitem[NBA.com(2026)]{nbapbp} NBA.com (2026). \href{https://www.nba.com/stats}{Play-by-play}, 2015--16 regular season. Accessed December 31, 2026.
+\bibitem[Partnow(2016)]{partnow} Partnow, S. (2016). \href{https://fansided.com/2016/04/05/deep-dives-investigating-rebound-tradeoffs/}{Deep dives: investigating rebound tradeoffs}. \emph{Nylon Calculus}.
+\bibitem[SkillCorner(2026)]{skillcorner} SkillCorner (2026). \href{https://skillcorner.com/us/articles/using-tracking-event-data-from-skillcorner-to-quantify-offensive-crashing}{Using tracking and event data from SkillCorner to quantify offensive crashing}. Company article, with the UF Sports Analytics Lab.
+\bibitem[Squared Statistics(2019)]{squared} Squared Statistics (2019). \href{https://squared2020.com/2019/11/18/offensive-crashing/}{Offensive crashing}. Blog post, November~18.
+\bibitem[Wiens et al.(2013)]{wiens} Wiens, J., Balakrishnan, G., Brooks, J., and Guttag, J. (2013). \href{https://public.websites.umich.edu/~wiensj/papers/SSAC2013.pdf}{To crash or not to crash}. \emph{MIT Sloan Sports Analytics Conference}.
+\end{thebibliography}
+\end{document}

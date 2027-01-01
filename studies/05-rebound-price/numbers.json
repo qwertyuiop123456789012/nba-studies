@@ -1,0 +1,1345 @@
+{
+ "changes": 480,
+ "sd of the change in net rating": 4.39535435,
+ "MAIN": {
+  "climbers": 48,
+  "GAP": [
+   2.40489946,
+   0.78214222,
+   4.02178606
+  ],
+  "OREB%": {
+   "REST": [
+    -2.06346478,
+    -3.33165552,
+    -0.72035018
+   ],
+   "own first chances": [
+    -1.64266355,
+    -2.4773942,
+    -0.68622468
+   ],
+   "opponents' first chances": [
+    -0.46606543,
+    -1.29267046,
+    0.44246868
+   ],
+   "second chances, other end": [
+    0.10211427,
+    -0.29542198,
+    0.44989739
+   ],
+   "rise in the percentage (not adjusted)": [
+    4.1964064,
+    3.79793668,
+    4.57813201
+   ],
+   "net rating (not adjusted)": [
+    0.55581444,
+    -0.88706578,
+    1.9732189
+   ],
+   "second chances, that end (not adjusted)": [
+    2.16040448,
+    1.88108164,
+    2.46140789
+   ],
+   "net rating the season before": [
+    -1.67409012,
+    -3.04662086,
+    0.1213008
+   ]
+  },
+  "DREB%": {
+   "REST": [
+    0.34143468,
+    -0.69319172,
+    1.41523763
+   ],
+   "own first chances": [
+    0.2884818,
+    -0.53469268,
+    1.13298562
+   ],
+   "opponents' first chances": [
+    -0.02713485,
+    -0.85109732,
+    0.91698059
+   ],
+   "second chances, other end": [
+    0.09846856,
+    -0.4067198,
+    0.57082867
+   ],
+   "rise in the percentage (not adjusted)": [
+    3.20159954,
+    2.88994172,
+    3.50104185
+   ],
+   "net rating (not adjusted)": [
+    2.25334694,
+    1.0243611,
+    3.26481917
+   ],
+   "second chances, that end (not adjusted)": [
+    1.46800193,
+    1.22862228,
+    1.66488932
+   ],
+   "net rating the season before": [
+    -1.97578132,
+    -3.09759684,
+    -0.4256441
+   ]
+  }
+ },
+ "not adjusted": {
+  "climbers": 48,
+  "GAP": [
+   2.38993505,
+   0.63497534,
+   4.22761107
+  ],
+  "OREB%": {
+   "REST": [
+    -1.60459004,
+    -3.19903445,
+    -0.1809673
+   ],
+   "own first chances": [
+    -1.34447608,
+    -2.23415003,
+    -0.47776903
+   ],
+   "opponents' first chances": [
+    -0.306428,
+    -1.21741084,
+    0.55147384
+   ],
+   "second chances, other end": [
+    0.09565704,
+    -0.27119637,
+    0.40599403
+   ],
+   "rise in the percentage (not adjusted)": [
+    4.1964064,
+    3.79793668,
+    4.57813201
+   ],
+   "net rating (not adjusted)": [
+    0.55581444,
+    -0.88706578,
+    1.9732189
+   ],
+   "second chances, that end (not adjusted)": [
+    2.16040448,
+    1.88108164,
+    2.46140789
+   ],
+   "net rating the season before": [
+    -1.67409012,
+    -3.04662086,
+    0.1213008
+   ]
+  },
+  "DREB%": {
+   "REST": [
+    0.785345,
+    -0.43643358,
+    1.85820566
+   ],
+   "own first chances": [
+    0.50002684,
+    -0.36360468,
+    1.28664028
+   ],
+   "opponents' first chances": [
+    0.18664918,
+    -0.70995972,
+    1.07682213
+   ],
+   "second chances, other end": [
+    0.11441203,
+    -0.3479277,
+    0.52408777
+   ],
+   "rise in the percentage (not adjusted)": [
+    3.20159954,
+    2.88994172,
+    3.50104185
+   ],
+   "net rating (not adjusted)": [
+    2.25334694,
+    1.0243611,
+    3.26481917
+   ],
+   "second chances, that end (not adjusted)": [
+    1.46800193,
+    1.22862228,
+    1.66488932
+   ],
+   "net rating the season before": [
+    -1.97578132,
+    -3.09759684,
+    -0.4256441
+   ]
+  }
+ },
+ "adjusted for last season's net rating": {
+  "climbers": 48,
+  "GAP": [
+   2.4933175,
+   0.86911163,
+   4.11080589
+  ],
+  "OREB%": {
+   "REST": [
+    -2.47152168,
+    -3.76148771,
+    -1.09809492
+   ],
+   "own first chances": [
+    -1.84120583,
+    -2.71696284,
+    -0.87144109
+   ],
+   "opponents' first chances": [
+    -0.6699441,
+    -1.50445771,
+    0.23966249
+   ],
+   "second chances, other end": [
+    0.09890419,
+    -0.30116797,
+    0.44742043
+   ],
+   "rise in the percentage (not adjusted)": [
+    4.1964064,
+    3.79793668,
+    4.57813201
+   ],
+   "net rating (not adjusted)": [
+    0.55581444,
+    -0.88706578,
+    1.9732189
+   ],
+   "second chances, that end (not adjusted)": [
+    2.16040448,
+    1.88108164,
+    2.46140789
+   ],
+   "net rating the season before": [
+    -1.67409012,
+    -3.04662086,
+    0.1213008
+   ]
+  },
+  "DREB%": {
+   "REST": [
+    0.02179582,
+    -1.09126636,
+    1.1109114
+   ],
+   "own first chances": [
+    0.13726089,
+    -0.69398238,
+    0.98989616
+   ],
+   "opponents' first chances": [
+    -0.1671365,
+    -1.03912886,
+    0.82707107
+   ],
+   "second chances, other end": [
+    0.07148536,
+    -0.43374687,
+    0.54912509
+   ],
+   "rise in the percentage (not adjusted)": [
+    3.20159954,
+    2.88994172,
+    3.50104185
+   ],
+   "net rating (not adjusted)": [
+    2.25334694,
+    1.0243611,
+    3.26481917
+   ],
+   "second chances, that end (not adjusted)": [
+    1.46800193,
+    1.22862228,
+    1.66488932
+   ],
+   "net rating the season before": [
+    -1.97578132,
+    -3.09759684,
+    -0.4256441
+   ]
+  }
+ },
+ "adjusted for net rating and second chances": {
+  "climbers": 48,
+  "GAP": [
+   2.78204485,
+   1.20068676,
+   4.51842463
+  ],
+  "OREB%": {
+   "REST": [
+    -2.10609443,
+    -3.4449095,
+    -0.77235209
+   ],
+   "own first chances": [
+    -1.51546005,
+    -2.31967241,
+    -0.62377353
+   ],
+   "opponents' first chances": [
+    -0.66326552,
+    -1.55084788,
+    0.24795462
+   ],
+   "second chances, other end": [
+    0.1254405,
+    -0.27822945,
+    0.46487088
+   ],
+   "rise in the percentage (not adjusted)": [
+    4.1964064,
+    3.79793668,
+    4.57813201
+   ],
+   "net rating (not adjusted)": [
+    0.55581444,
+    -0.88706578,
+    1.9732189
+   ],
+   "second chances, that end (not adjusted)": [
+    2.16040448,
+    1.88108164,
+    2.46140789
+   ],
+   "net rating the season before": [
+    -1.67409012,
+    -3.04662086,
+    0.1213008
+   ]
+  },
+  "DREB%": {
+   "REST": [
+    0.67595043,
+    -0.41884311,
+    1.82683574
+   ],
+   "own first chances": [
+    0.56352934,
+    -0.32320147,
+    1.53571127
+   ],
+   "opponents' first chances": [
+    0.13320102,
+    -0.76487797,
+    1.15729072
+   ],
+   "second chances, other end": [
+    0.0071315,
+    -0.48165853,
+    0.49320685
+   ],
+   "rise in the percentage (not adjusted)": [
+    3.20159954,
+    2.88994172,
+    3.50104185
+   ],
+   "net rating (not adjusted)": [
+    2.25334694,
+    1.0243611,
+    3.26481917
+   ],
+   "second chances, that end (not adjusted)": [
+    1.46800193,
+    1.22862228,
+    1.66488932
+   ],
+   "net rating the season before": [
+    -1.97578132,
+    -3.09759684,
+    -0.4256441
+   ]
+  }
+ },
+ "top 24": {
+  "climbers": 24,
+  "GAP": [
+   1.09672719,
+   -0.6722715,
+   3.96788419
+  ],
+  "OREB%": {
+   "REST": [
+    -1.56440943,
+    -3.76152336,
+    -0.10039119
+   ],
+   "own first chances": [
+    -1.23202889,
+    -2.58660087,
+    -0.234563
+   ],
+   "opponents' first chances": [
+    -0.51090193,
+    -1.80271915,
+    0.39618202
+   ],
+   "second chances, other end": [
+    0.22737114,
+    -0.42835938,
+    0.77251129
+   ],
+   "rise in the percentage (not adjusted)": [
+    5.02018262,
+    4.4715253,
+    5.58285269
+   ],
+   "net rating (not adjusted)": [
+    1.21054338,
+    -1.03290045,
+    2.94511285
+   ],
+   "second chances, that end (not adjusted)": [
+    2.63070247,
+    2.2167683,
+    2.99946993
+   ],
+   "net rating the season before": [
+    -1.24596229,
+    -3.25494092,
+    0.187699
+   ]
+  },
+  "DREB%": {
+   "REST": [
+    -0.46768224,
+    -1.89339462,
+    1.36004623
+   ],
+   "own first chances": [
+    -0.58349956,
+    -1.55570373,
+    0.74970191
+   ],
+   "opponents' first chances": [
+    0.14738446,
+    -1.34711948,
+    1.55167135
+   ],
+   "second chances, other end": [
+    -0.01522457,
+    -0.61531412,
+    0.64976814
+   ],
+   "rise in the percentage (not adjusted)": [
+    3.8194926,
+    3.39691119,
+    4.25526962
+   ],
+   "net rating (not adjusted)": [
+    1.64566161,
+    -0.00933038,
+    3.65921751
+   ],
+   "second chances, that end (not adjusted)": [
+    1.69576319,
+    1.36820688,
+    2.0730578
+   ],
+   "net rating the season before": [
+    -1.84232279,
+    -3.57521768,
+    -0.01405587
+   ]
+  }
+ },
+ "top 96": {
+  "climbers": 96,
+  "GAP": [
+   0.91372853,
+   -0.25367076,
+   2.03197337
+  ],
+  "OREB%": {
+   "REST": [
+    -0.9198324,
+    -1.83193566,
+    0.0064115
+   ],
+   "own first chances": [
+    -0.99016973,
+    -1.66559292,
+    -0.38948742
+   ],
+   "opponents' first chances": [
+    -0.01968464,
+    -0.61511631,
+    0.61667945
+   ],
+   "second chances, other end": [
+    0.11761973,
+    -0.20367591,
+    0.40767263
+   ],
+   "rise in the percentage (not adjusted)": [
+    3.36962229,
+    3.10835676,
+    3.62750984
+   ],
+   "net rating (not adjusted)": [
+    1.12339666,
+    0.34778526,
+    1.98211574
+   ],
+   "second chances, that end (not adjusted)": [
+    1.70724245,
+    1.46537001,
+    1.93950403
+   ],
+   "net rating the season before": [
+    -1.17343795,
+    -2.18197237,
+    -0.30660028
+   ]
+  },
+  "DREB%": {
+   "REST": [
+    -0.00610387,
+    -0.86167724,
+    0.94805079
+   ],
+   "own first chances": [
+    -0.17918856,
+    -0.79628074,
+    0.57277064
+   ],
+   "opponents' first chances": [
+    -0.00499295,
+    -0.612268,
+    0.64085152
+   ],
+   "second chances, other end": [
+    0.18624381,
+    -0.17262773,
+    0.501076
+   ],
+   "rise in the percentage (not adjusted)": [
+    2.41537711,
+    2.20837227,
+    2.63170723
+   ],
+   "net rating (not adjusted)": [
+    1.300248,
+    0.4643594,
+    2.16747112
+   ],
+   "second chances, that end (not adjusted)": [
+    1.14738974,
+    0.99791387,
+    1.30837936
+   ],
+   "net rating the season before": [
+    -1.00043626,
+    -2.20681273,
+    0.31853734
+   ]
+  }
+ },
+ "largest falls, sign turned": {
+  "climbers": 48,
+  "GAP": [
+   2.59537967,
+   0.81739267,
+   4.22490367
+  ],
+  "OREB%": {
+   "REST": [
+    -1.45573742,
+    -2.44755176,
+    -0.17290491
+   ],
+   "own first chances": [
+    -1.49766088,
+    -2.48527366,
+    -0.4732399
+   ],
+   "opponents' first chances": [
+    -0.12998276,
+    -0.84346303,
+    0.85593224
+   ],
+   "second chances, other end": [
+    0.17071209,
+    -0.11725061,
+    0.53506096
+   ],
+   "rise in the percentage (not adjusted)": [
+    4.01983927,
+    3.6513977,
+    4.41023018
+   ],
+   "net rating (not adjusted)": [
+    0.72029236,
+    -0.44077696,
+    2.03694294
+   ],
+   "second chances, that end (not adjusted)": [
+    2.05695792,
+    1.75676922,
+    2.36187558
+   ],
+   "net rating the season before": [
+    0.81120754,
+    -0.8682806,
+    2.15920434
+   ]
+  },
+  "DREB%": {
+   "REST": [
+    1.13964225,
+    0.01417194,
+    2.69388079
+   ],
+   "own first chances": [
+    0.63809582,
+    -0.2642975,
+    1.40654699
+   ],
+   "opponents' first chances": [
+    0.09308212,
+    -0.80573635,
+    1.24989919
+   ],
+   "second chances, other end": [
+    0.40666659,
+    -0.12166617,
+    0.99025946
+   ],
+   "rise in the percentage (not adjusted)": [
+    2.83885342,
+    2.57383363,
+    3.07830877
+   ],
+   "net rating (not adjusted)": [
+    2.73265312,
+    1.59708183,
+    4.07674483
+   ],
+   "second chances, that end (not adjusted)": [
+    1.38991132,
+    1.11319522,
+    1.54938451
+   ],
+   "net rating the season before": [
+    1.46701572,
+    -0.13801418,
+    2.91468486
+   ]
+  }
+ },
+ "without 2012-13 and 2015-16": {
+  "climbers": 36,
+  "GAP": [
+   1.68676879,
+   0.18394298,
+   3.82738582
+  ],
+  "OREB%": {
+   "REST": [
+    -1.66202079,
+    -3.21791503,
+    -0.48031638
+   ],
+   "own first chances": [
+    -1.73136528,
+    -2.72410657,
+    -0.77793541
+   ],
+   "opponents' first chances": [
+    -0.03272828,
+    -1.04918745,
+    0.77024027
+   ],
+   "second chances, other end": [
+    0.16563302,
+    -0.2718682,
+    0.55223534
+   ],
+   "rise in the percentage (not adjusted)": [
+    4.08989311,
+    3.65494072,
+    4.49086181
+   ],
+   "net rating (not adjusted)": [
+    0.53142415,
+    -1.06431947,
+    1.97553413
+   ],
+   "second chances, that end (not adjusted)": [
+    2.09133333,
+    1.75113718,
+    2.44146548
+   ],
+   "net rating the season before": [
+    -0.94262728,
+    -2.69066185,
+    0.60252995
+   ]
+  },
+  "DREB%": {
+   "REST": [
+    0.02474801,
+    -1.2081437,
+    1.43954974
+   ],
+   "own first chances": [
+    0.32594905,
+    -0.69655232,
+    1.39407285
+   ],
+   "opponents' first chances": [
+    -0.39213632,
+    -1.29210112,
+    0.67413655
+   ],
+   "second chances, other end": [
+    0.11971986,
+    -0.56742061,
+    0.79307579
+   ],
+   "rise in the percentage (not adjusted)": [
+    3.04779666,
+    2.62211815,
+    3.46694891
+   ],
+   "net rating (not adjusted)": [
+    1.70365097,
+    0.52027875,
+    3.1172385
+   ],
+   "second chances, that end (not adjusted)": [
+    1.46739563,
+    1.25708401,
+    1.67768083
+   ],
+   "net rating the season before": [
+    -1.27844936,
+    -2.76786982,
+    0.04046644
+   ]
+  }
+ },
+ "picked on one half, measured on the other": {
+  "climbers": 96,
+  "GAP": [
+   1.66545328,
+   -0.18871652,
+   3.48661384
+  ],
+  "OREB%": {
+   "REST": [
+    -1.55651756,
+    -2.83533331,
+    -0.33522393
+   ],
+   "own first chances": [
+    -1.33929505,
+    -2.04240525,
+    -0.62456897
+   ],
+   "opponents' first chances": [
+    -0.32674208,
+    -1.19857576,
+    0.52711765
+   ],
+   "second chances, other end": [
+    0.15509655,
+    -0.17775684,
+    0.46626549
+   ],
+   "rise in the percentage (not adjusted)": [
+    4.5944925,
+    4.28029746,
+    4.9206542
+   ],
+   "net rating (not adjusted)": [
+    0.28732887,
+    -0.90641924,
+    1.39773748
+   ],
+   "second chances, that end (not adjusted)": [
+    1.59696681,
+    1.11675056,
+    1.99012999
+   ],
+   "net rating the season before": [
+    -1.28623131,
+    -2.32884245,
+    -0.26179634
+   ]
+  },
+  "DREB%": {
+   "REST": [
+    0.10893572,
+    -0.95183618,
+    1.12764456
+   ],
+   "own first chances": [
+    -0.27080338,
+    -1.06872,
+    0.54640248
+   ],
+   "opponents' first chances": [
+    0.20118026,
+    -0.6794757,
+    0.94327035
+   ],
+   "second chances, other end": [
+    0.17811273,
+    -0.15525371,
+    0.61458574
+   ],
+   "rise in the percentage (not adjusted)": [
+    3.78445375,
+    3.53286887,
+    4.04508003
+   ],
+   "net rating (not adjusted)": [
+    0.72636432,
+    -0.4355514,
+    2.02640826
+   ],
+   "second chances, that end (not adjusted)": [
+    0.38206262,
+    -0.01682864,
+    0.77815937
+   ],
+   "net rating the season before": [
+    -1.87802583,
+    -3.09117914,
+    -0.52720151
+   ]
+  }
+ },
+ "later seasons, 9 climbers": {
+  "climbers": 9,
+  "GAP": [
+   4.09980475,
+   -1.63252358,
+   9.45928919
+  ],
+  "OREB%": {
+   "REST": [
+    -1.42282115,
+    -7.40955235,
+    5.31971539
+   ],
+   "own first chances": [
+    -3.0467978,
+    -6.60655564,
+    0.79232407
+   ],
+   "opponents' first chances": [
+    1.81680495,
+    -0.33391319,
+    4.80025495
+   ],
+   "second chances, other end": [
+    -0.13308718,
+    -0.75614405,
+    0.49173871
+   ],
+   "rise in the percentage (not adjusted)": [
+    4.77405952,
+    3.68276807,
+    5.58259683
+   ],
+   "net rating (not adjusted)": [
+    1.79532631,
+    -4.01124117,
+    8.25149123
+   ],
+   "second chances, that end (not adjusted)": [
+    2.82765952,
+    1.85318968,
+    3.39823677
+   ],
+   "net rating the season before": [
+    -1.31476251,
+    -6.06534045,
+    2.56615283
+   ]
+  },
+  "DREB%": {
+   "REST": [
+    2.6769836,
+    -0.77543355,
+    7.01390482
+   ],
+   "own first chances": [
+    1.40306471,
+    -2.19389343,
+    4.67568546
+   ],
+   "opponents' first chances": [
+    1.06450935,
+    -0.74085852,
+    2.82441913
+   ],
+   "second chances, other end": [
+    0.22624911,
+    -0.79717717,
+    1.77208722
+   ],
+   "rise in the percentage (not adjusted)": [
+    2.78071341,
+    2.12347478,
+    3.53214701
+   ],
+   "net rating (not adjusted)": [
+    4.45161369,
+    0.75691913,
+    8.75279611
+   ],
+   "second chances, that end (not adjusted)": [
+    1.3110726,
+    0.78109329,
+    1.90878198
+   ],
+   "net rating the season before": [
+    -2.84722843,
+    -5.1447382,
+    1.41051688
+   ]
+  }
+ },
+ "largest rises in OREB%": [
+  {
+   "team": "Boston Celtics",
+   "season": 2014,
+   "d OREB%": 8.55012128,
+   "d net": -4.55660267,
+   "d own first chance": -6.11328842,
+   "d own second chance": 4.47600513,
+   "d opp first chance": -3.76341841,
+   "d opp second chance": 0.63646231
+  },
+  {
+   "team": "Houston Rockets",
+   "season": 2023,
+   "d OREB%": 7.49985889,
+   "d net": 0.52470938,
+   "d own first chance": -2.54031924,
+   "d own second chance": 2.55199207,
+   "d opp first chance": -1.1069524,
+   "d opp second chance": 1.69269945
+  },
+  {
+   "team": "Atlanta Hawks",
+   "season": 2017,
+   "d OREB%": 6.60940751,
+   "d net": -4.66473895,
+   "d own first chance": -4.53240876,
+   "d own second chance": 3.6460359,
+   "d opp first chance": -3.3992697,
+   "d opp second chance": -0.21729439
+  },
+  {
+   "team": "Memphis Grizzlies",
+   "season": 2010,
+   "d OREB%": 6.03036881,
+   "d net": 4.21176899,
+   "d own first chance": 1.36733265,
+   "d own second chance": 4.16795149,
+   "d opp first chance": -1.20415114,
+   "d opp second chance": 0.19922345
+  },
+  {
+   "team": "Toronto Raptors",
+   "season": 2022,
+   "d OREB%": 5.87594237,
+   "d net": 2.98680329,
+   "d own first chance": -2.82108793,
+   "d own second chance": 3.96321657,
+   "d opp first chance": 1.67641172,
+   "d opp second chance": 0.17136379
+  },
+  {
+   "team": "Indiana Pacers",
+   "season": 2022,
+   "d OREB%": 5.5407793,
+   "d net": -3.59143526,
+   "d own first chance": -1.38354591,
+   "d own second chance": 1.88278862,
+   "d opp first chance": -5.76918429,
+   "d opp second chance": 1.73601404
+  },
+  {
+   "team": "Los Angeles Lakers",
+   "season": 2015,
+   "d OREB%": 5.39610772,
+   "d net": -0.68466518,
+   "d own first chance": -3.5945767,
+   "d own second chance": 3.90274796,
+   "d opp first chance": -3.90425747,
+   "d opp second chance": 2.89714317
+  },
+  {
+   "team": "San Antonio Spurs",
+   "season": 2010,
+   "d OREB%": 5.20751382,
+   "d net": 1.613723,
+   "d own first chance": 0.60231382,
+   "d own second chance": 1.44873116,
+   "d opp first chance": 1.04476723,
+   "d opp second chance": -1.41320605
+  }
+ ],
+ "largest rises in DREB%": [
+  {
+   "team": "Milwaukee Bucks",
+   "season": 2019,
+   "d DREB%": 5.60251714,
+   "d net": 8.76381207,
+   "d own first chance": 2.69494593,
+   "d own second chance": -0.11562513,
+   "d opp first chance": 3.98875402,
+   "d opp second chance": 2.31915858
+  },
+  {
+   "team": "Golden State Warriors",
+   "season": 2013,
+   "d DREB%": 5.4596326,
+   "d net": 4.56114036,
+   "d own first chance": -0.53834688,
+   "d own second chance": 0.57988905,
+   "d opp first chance": 2.38968758,
+   "d opp second chance": 2.05800968
+  },
+  {
+   "team": "Phoenix Suns",
+   "season": 2020,
+   "d DREB%": 5.2761274,
+   "d net": 9.76701815,
+   "d own first chance": 5.78709225,
+   "d own second chance": 0.22099131,
+   "d opp first chance": 0.53785747,
+   "d opp second chance": 3.04826027
+  },
+  {
+   "team": "Charlotte Hornets",
+   "season": 2014,
+   "d DREB%": 4.76972715,
+   "d net": 9.54407551,
+   "d own first chance": 2.98046711,
+   "d own second chance": -1.31623331,
+   "d opp first chance": 6.38552791,
+   "d opp second chance": 1.18475636
+  },
+  {
+   "team": "Orlando Magic",
+   "season": 2019,
+   "d DREB%": 4.39210642,
+   "d net": 5.60124341,
+   "d own first chance": 0.86269546,
+   "d own second chance": 1.11214469,
+   "d opp first chance": 1.43273478,
+   "d opp second chance": 2.21831456
+  },
+  {
+   "team": "Chicago Bulls",
+   "season": 2021,
+   "d DREB%": 4.37495106,
+   "d net": 1.82494465,
+   "d own first chance": 3.29080544,
+   "d own second chance": -0.06484982,
+   "d opp first chance": -2.35184974,
+   "d opp second chance": 1.06589579
+  },
+  {
+   "team": "Sacramento Kings",
+   "season": 2014,
+   "d DREB%": 4.19989647,
+   "d net": 0.88206778,
+   "d own first chance": -3.34928262,
+   "d own second chance": 1.90351346,
+   "d opp first chance": 0.68848173,
+   "d opp second chance": 1.73079945
+  },
+  {
+   "team": "Washington Wizards",
+   "season": 2013,
+   "d DREB%": 4.10688341,
+   "d net": 3.90268268,
+   "d own first chance": 0.13696973,
+   "d own second chance": -1.41050153,
+   "d opp first chance": 2.99671506,
+   "d opp second chance": 1.939383
+  }
+ ],
+ "bookkeeping": {
+  "in both groups": 10,
+  "OREB% climbers in study 04's yearly top fives": 47,
+  "share of one-season changes that is real, OREB% and DREB%": [
+   0.77161366,
+   0.48109808
+  ]
+ },
+ "second pair": {
+  "team": "Milwaukee Bucks",
+  "season": 2019,
+  "OREB%": [
+   -2.30722335,
+   -2.14723676
+  ],
+  "DREB%": [
+   -2.32088786,
+   3.28162928
+  ],
+  "net": [
+   -0.14322808,
+   8.62058399
+  ],
+  "own first chance": [
+   2.84372758,
+   5.53867351
+  ],
+  "own second chance": [
+   -1.68981326,
+   -1.80543839
+  ],
+  "opp first chance": [
+   -0.49470456,
+   3.49404946
+  ],
+  "opp second chance": [
+   -0.89001453,
+   1.42914405
+  ]
+ },
+ "Houston": {
+  "OREB%": [
+   6.18984181,
+   7.33091364
+  ],
+  "DREB%": [
+   0.32213659,
+   1.11707358
+  ],
+  "net": [
+   -8.08226309,
+   4.70807392
+  ],
+  "own first chance": [
+   -6.65390269,
+   -2.75076925
+  ],
+  "own second chance": [
+   3.09482396,
+   4.08804244
+  ],
+  "opp first chance": [
+   -5.03025949,
+   3.25781869
+  ],
+  "opp second chance": [
+   0.55686272,
+   0.32216843
+  ]
+ },
+ "worked game": {
+  "date": "2025-01-18",
+  "score": [
+   125,
+   103
+  ],
+  "opponent": "Portland Trail Blazers",
+  "home": false,
+  "Houston's misses": {
+   "live misses": 63,
+   "won back": 29,
+   "points before the other team had the ball": 24,
+   "other team's points on the next trip, after misses not won back": 42
+  },
+  "opponent's misses": {
+   "live misses": 50,
+   "won back": 9,
+   "points before the other team had the ball": 7,
+   "other team's points on the next trip, after misses not won back": 55
+  }
+ },
+ "houston_pair": {
+  "2025": {
+   "pair_minus_adams_alone": [
+    6.47230822,
+    -1.70938406,
+    13.92258596
+   ],
+   "misses_all": 4109,
+   "misses_known": 3956,
+   "both": 171,
+   "won": 85,
+   "league": 28.05173847,
+   "league_rank_of_team": 1,
+   "games_with_pair": 17,
+   "share": 4.32254803,
+   "only_one": {
+    "Adams, not Sengun": {
+     "misses": 680,
+     "won back": [
+      43.23529412,
+      39.10806175,
+      47.28271402
+     ]
+    },
+    "Sengun, not Adams": {
+     "misses": 2301,
+     "won back": [
+      32.37722729,
+      30.19463047,
+      34.57454646
+     ]
+    },
+    "neither": {
+     "misses": 804,
+     "won back": [
+      33.20895522,
+      29.95948609,
+      36.66340943
+     ]
+    }
+   },
+   "with both": [
+    49.70760234,
+    42.85714286,
+    55.66515159
+   ],
+   "without": [
+    34.50462351,
+    32.83377834,
+    36.22072534
+   ],
+   "difference": [
+    15.20297883,
+    7.84909071,
+    21.64800035
+   ],
+   "added to the team": [
+    0.65715606,
+    0.23382101,
+    1.19655461
+   ],
+   "team": [
+    35.16177958,
+    33.57696008,
+    36.78236193
+   ],
+   "lead over the league": [
+    7.1100411,
+    5.5252216,
+    8.73062345
+   ],
+   "share of the lead": [
+    9.24264786,
+    3.15086563,
+    17.96139329
+   ]
+  },
+  "2026": {
+   "pair_minus_adams_alone": [
+    0.69499082,
+    -6.89433432,
+    7.74372372
+   ],
+   "misses_all": 3782,
+   "misses_known": 3629,
+   "both": 328,
+   "won": 146,
+   "league": 29.00557591,
+   "league_rank_of_team": 1,
+   "games_with_pair": 25,
+   "share": 9.03830256,
+   "only_one": {
+    "Adams, not Sengun": {
+     "misses": 372,
+     "won back": [
+      43.8172043,
+      38.26688578,
+      49.7175538
+     ]
+    },
+    "Sengun, not Adams": {
+     "misses": 1890,
+     "won back": [
+      35.23809524,
+      32.75431703,
+      37.6630899
+     ]
+    },
+    "neither": {
+     "misses": 1039,
+     "won back": [
+      37.43984601,
+      34.4761219,
+      40.46475506
+     ]
+    }
+   },
+   "with both": [
+    44.51219512,
+    39.9416007,
+    48.94181892
+   ],
+   "without": [
+    36.89790972,
+    34.98242204,
+    38.85179065
+   ],
+   "difference": [
+    7.6142854,
+    2.66724507,
+    12.46277587
+   ],
+   "added to the team": [
+    0.68820215,
+    0.2033966,
+    1.2386851
+   ],
+   "team": [
+    37.58611188,
+    35.74537789,
+    39.44354645
+   ],
+   "lead over the league": [
+    8.58053597,
+    6.73980197,
+    10.43797054
+   ],
+   "share of the lead": [
+    8.02050309,
+    2.33149589,
+    15.2755754
+   ]
+  }
+ },
+ "slope_gap": {
+  "main": [
+   1.04953051,
+   0.60384976,
+   1.46211541
+  ],
+  "later": [
+   1.26858322,
+   0.4188354,
+   2.04365936
+  ]
+ }
+}

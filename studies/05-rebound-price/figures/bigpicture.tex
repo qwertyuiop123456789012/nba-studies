@@ -1,0 +1,21 @@
+\begin{tikzpicture}
+\newcommand{\named}[1]{%
+  \addplot[only marks,mark=*,mark size=2.3pt,mark options={fill=white,draw=ink,line width=.9pt}] table[x=x,y=y]{\figdata/named-#1.csv};
+}
+% \lead{point}{where the label goes}{anchor}{label}: a thin line from a point to its name
+\newcommand{\lead}[4]{\edef\todo{\noexpand\draw[mid,line width=.5pt,shorten <=3pt] (axis cs:#1) -- (axis cs:#2);}\todo \node[anchor=#3,inner sep=1.5pt] at (axis cs:#2) {#4};}
+\begin{groupplot}[group style={group size=2 by 1,horizontal sep=.35in,yticklabels at=edge left},journal,width=3.35in,height=2.75in,xmin=-9,xmax=9,ymin=-17,ymax=17,xtick={-8,-4,0,4,8},ytick={-15,-10,-5,0,5,10,15}]
+\nextgroupplot[title={(a) Offensive rebounding},xlabel={OREB\%, adjusted (percentage points)},ylabel={Net rating, adjusted}]
+  \draw[light,line width=.5pt] (axis cs:-9,0) -- (axis cs:9,0);
+  \addplot[only marks,mark=*,mark size=.9pt,light!85!black] table[x=x,y=y]{\figdata/partial-O.csv};
+  \edef\todo{\noexpand\draw[rust,line width=1.3pt] \val{line O};}\todo
+  \node[anchor=south east] at (axis cs:9,-16.6) {slope \val{slope O} \val{slope O ci}};
+  \named{O}\lead{\val{Mil O}}{-4.6,13.2}{south}{Milwaukee 2019--20}\lead{\val{Hou O}}{5.3,-10.6}{north}{Houston 2022--23}
+\nextgroupplot[title={(b) Defensive rebounding},xlabel={DREB\%, adjusted (percentage points)}]
+  \draw[light,line width=.5pt] (axis cs:-9,0) -- (axis cs:9,0);
+  \addplot[only marks,mark=*,mark size=.9pt,light!85!black] table[x=x,y=y]{\figdata/partial-D.csv};
+  \edef\todo{\noexpand\draw[navy,densely dashed,line width=1.3pt] \val{line D};}\todo
+  \node[anchor=south east] at (axis cs:9,-16.6) {slope \val{slope D} \val{slope D ci}};
+  \named{D}\lead{\val{Mil D}}{4.72,11.6}{south}{Milwaukee 2019--20}\lead{\val{Hou D}}{5.6,-10.6}{north}{Houston 2022--23}
+\end{groupplot}
+\end{tikzpicture}

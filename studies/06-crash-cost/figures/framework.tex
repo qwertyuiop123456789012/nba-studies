@@ -1,0 +1,17 @@
+% The design. Shares come from figures/data/values.tex. Nothing else here is a result.
+\begin{tikzpicture}[x=1in,y=1in,every node/.style={align=left,inner sep=2pt},head/.style={font=\footnotesize\itshape,mid,anchor=base west},
+  dot/.style={circle,fill=ink,inner sep=0pt,minimum size=4pt}]
+  \foreach \x/\t in {0/Release,1.5/Ball in flight,2.75/Outcome,3.85/Same possession,5.2/Next possession} \node[head] at (\x-.03,1.53) {\t};
+  \draw[light,line width=.5pt] (-.03,1.47) -- (6.36,1.47);
+  \node[dot] (r) at (0,.5) {}; \node[anchor=north west] at (-.05,.42) {$x$: shot, positions,\\speeds, game state};
+  \node[dot] (n) at (1.5,.5) {}; \node[anchor=south east] at (1.56,.56) {$n$ teammates crash};
+  \node[dot] (m) at (2.75,1.05) {}; \node[dot] (k) at (2.75,0) {};
+  \draw[line width=.7pt] (r) -- (n) (n) -- (m) (n) -- (k);
+  \node[anchor=south west] at (2.68,1.07) {Miss, $q=\val{q}$}; \node[anchor=south west] at (2.68,.03) {Make, $1-q=\val{1-q}$};
+  \draw[line width=.7pt] (m) -- (3.85,1.05); \draw[rust,line width=1.3pt] (3.85,1.05) -- (5.2,1.05); \node[circle,fill=rust,inner sep=0pt,minimum size=5pt] at (3.85,1.05) {};
+  \draw[navy,densely dashed,line width=1.3pt] (5.2,1.05) -- (6.3,1.05); \draw[line width=.7pt] (6.3,.98) -- (6.3,1.12); \node[fill=navy,inner sep=0pt,minimum size=4.5pt] at (5.2,1.05) {};
+  \node[anchor=north west] at (3.78,1.0) {second-chance\\points, $R$}; \node[anchor=north west] at (5.13,1.0) {opponent points, $C$};
+  \draw[line width=.7pt] (k) -- (3.85,0); \draw[light,line width=.8pt] (3.85,0) -- (5.2,0); \node[circle,draw=mid,fill=white,inner sep=0pt,minimum size=5pt] at (3.85,0) {};
+  \draw[navy,densely dashed,line width=1.3pt] (5.2,0) -- (6.3,0); \draw[line width=.7pt] (6.3,-.07) -- (6.3,.07); \node[fill=navy,inner sep=0pt,minimum size=4.5pt] at (5.2,0) {};
+  \node[anchor=north west] at (3.78,-.05) {no rebound:\\$R=0$}; \node[anchor=north west] at (5.13,-.05) {opponent points, $C$};
+\end{tikzpicture}

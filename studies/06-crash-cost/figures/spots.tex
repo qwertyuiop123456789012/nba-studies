@@ -1,0 +1,27 @@
+% Starting areas as defined in code/explore.py: within 8 ft; 8 to 20 ft; over 20 ft, under 9 ft up the floor and over 18 ft to the side; the rest.
+\begin{tikzpicture}[x=.056in,y=.056in]
+\begin{scope}
+  \clip (-25,-5.25) rectangle (25,34);
+  \fill[rust!\val{top tint}!white] (-25,-5.25) rectangle (25,34);
+  \fill[rust!\val{corner tint}!white] (-25,-5.25) rectangle (-18,9) (18,-5.25) rectangle (25,9);
+  \fill[rust!\val{middle tint}!white] (0,0) circle (20); \fill[rust!\val{near tint}!white] (0,0) circle (8);
+  \draw[white,line width=.8pt] (0,0) circle (20) (0,0) circle (8) (-25,9) -- (-18,9) (25,9) -- (18,9);
+\end{scope}
+\begin{scope}[mid!70,line width=.4pt]
+  \draw (-25,34) -- (-25,-5.25) -- (25,-5.25) -- (25,34); \draw (-8,-5.25) rectangle (8,13.75); \draw (6,13.75) arc (0:180:6);
+  \draw (-22,-5.25) -- (-22,8.948) arc (157.87:22.13:23.75) -- (22,-5.25); \draw[ink,line width=1pt] (-3,-1.25) -- (3,-1.25); \draw[ink,line width=.8pt] (0,0) circle (.75);
+\end{scope}
+\begin{scope}[every node/.style={align=center,font=\footnotesize,ink,inner sep=1pt}]
+  \node at (0,3.9) {\textbf{\val{near share}\%}\\[-1pt]\val{near n}}; \node at (0,16.6) {\textbf{\val{middle share}\%}\\[-1pt]\val{middle n}}; \node[fill=rust!\val{corner tint}!white,inner sep=.6pt] at (22.3,2) {\textbf{\val{corner share}\%}}; \node[fill=rust!\val{corner tint}!white,inner sep=.6pt] at (-22.3,2) {\textbf{\val{corner share}\%}}; \node[font=\scriptsize] at (0,-7.6) {Corners combined: \val{corner n}}; \node at (0,29) {\textbf{\val{top share}\%}\\[-1pt]\val{top n}};
+\end{scope}
+\node[anchor=south west,inner sep=0pt] at (-25,36) {(a) Share of teammates who crashed};
+\begin{axis}[at={(3.1in,0)},anchor=south west,coefs,width=2.1in,height=2.35in,yshift=.02in,xshift=-.60in,xmin=-3,xmax=13,ymin=-.5,ymax=3.5,xtick={0,5,10},ytick=data,yticklabels={},xlabel={Net points per 100 jump shots},title={(b) Net points per additional crasher,\\\phantom{(b) }by starting area}]
+  \addplot[draw=none,mark=none] table[x=x,y=pos]{\figdata/spots.csv};
+  \zeroline{-.5}{3.5}
+  \addplot+[ink,mark=*,mark options={fill=ink},interval] table[x=x,y=pos,x error minus=minus,x error plus=plus]{\figdata/spots.csv};
+  \addplot[draw=none,mark=none,nodes near coords,point meta=explicit symbolic,nodes near coords style={anchor=south west,font=\footnotesize,ink,inner sep=1pt,yshift=4.5pt}] table[x expr=.3,y=pos,meta=label]{\figdata/spots.csv};
+  \addplot[draw=none,mark=none,nodes near coords,point meta=explicit symbolic,nodes near coords style={anchor=west,font=\footnotesize,ink}] table[x expr=15.9,y=pos,meta=ci]{\figdata/spots.csv};
+  \addplot[draw=none,mark=none,nodes near coords,point meta=explicit symbolic,nodes near coords style={anchor=east,font=\footnotesize,ink}] table[x expr=15.9,y=pos,meta=est]{\figdata/spots.csv};
+  \node[anchor=south west,font=\footnotesize\itshape,mid] at (axis cs:15.9,-.5) {95\% CI}; \node[anchor=south east,font=\footnotesize\itshape,mid] at (axis cs:15.9,-.5) {Est.};
+\end{axis}
+\end{tikzpicture}

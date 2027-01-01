@@ -1,0 +1,26 @@
+{
+  "status": "running",
+  "locked_plans": {
+    "plan.md": "0378e0b4d7c576361b3075d54fc1971c8cb5fa720b7ddd8717e0b071f92fd746",
+    "plan-timeouts.md": "3aedaabf919708f400fef1fecd7c436e70835c74530f77271fcfe62b8cf4d172"
+  },
+  "frozen": {
+    "versions/paper-v1.0.pdf": "b6d5d1cf222e1cbde1854ae4a6d6462d5435634cb83f84ac97c3ad5f9354d75e"
+  },
+  "made_from": {
+    "paper.tex": "9e6f431a2d44c36af609c79b020806c4cf3728468c17410a7c158a02832c5b86",
+    "code/compare_marks.py": "6b1ec34aabaa73e939c885edf3615f5ffd4e5c6a5a7a02b51ee7899806737864",
+    "code/crash.py": "c4c5445a425182d5541321098019754b6bfddd47ed18299365a1ae2d1902dfa4",
+    "code/draw_marks.py": "4da0669a87d4c48b5c1ecae353a94906066a414dbc9e6a4b0146ced5e9aac01a",
+    "code/explore.py": "6f365c8c206977f7247582351643803cb1c378729d2dfa9b31641bd3e0385e37",
+    "code/figures.py": "c3dfb9160ad80409af982c8ea0663131f3c8ca1888df50f2584327bb47dd2cd9",
+    "code/figures_talk.py": "ec46fed9777fdfc897b6e4f75d70421431d0a9b4e61e567fd51f21f730f38e4c",
+    "code/legs.py": "736fb4fc715e3a363259cf88bbb4fb4ba33d5121ffefddb07372167eb08fb3a8",
+    "code/mark_page.py": "d708a30ba27528db5900366b47f0148c32bd9100d97c177871ecfe40b60ae610",
+    "code/outcomes.py": "f53ea8393f8a39707ae5800ac512675e389f991490187f26d81ba0542a7c6599",
+    "code/positions.py": "28ba51b79b580618eb64b287faccfd04fedf3add341d7364246ac6c49d819423",
+    "code/timeouts.py": "713d4a9d7c4f5e23da4a9b90144aa496958750ef45c16d14ee56c31095a2071e",
+    "code/timeouts_price.py": "af331874a10a74b2bc17fa612ad2ac5fa36c492d0e6080d388756660a355020f",
+    "code/transition.py": "b03d65d2800361158ef3ab86482fe469755471c270dcace79a03094732e958d3"
+  }
+}

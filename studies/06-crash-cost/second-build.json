@@ -1,0 +1,80 @@
+[
+ {
+  "name": "misses",
+  "what": "Missed jump shots in the study after every exclusion",
+  "value": 22901,
+  "source": "code/crash.py, run of 2026-12-31",
+  "allowed": 700
+ },
+ {
+  "name": "makes",
+  "what": "Made jump shots in the study after every exclusion",
+  "value": 14497,
+  "source": "code/crash.py, run of 2026-12-31",
+  "allowed": 450
+ },
+ {
+  "name": "q",
+  "what": "Share missed among all jump shots in the 631 games, after the exclusions that do not depend on the cameras",
+  "value": 0.6237,
+  "source": "code/crash.py, run of 2026-12-31",
+  "allowed": 0.005
+ },
+ {
+  "name": "mean_n",
+  "what": "Average number of teammates who went to the glass, over all shots in the study",
+  "value": 1.074,
+  "source": "code/crash.py, run of 2026-12-31",
+  "allowed": 0.03
+ },
+ {
+  "name": "V",
+  "what": "V, the main comparison: net points per jump shot for one more teammate who went",
+  "value": 0.0554,
+  "low": 0.0291,
+  "high": 0.0808,
+  "source": "code/crash.py, run of 2026-12-31",
+  "allowed": 0.012,
+  "allowed_interval": 0.015
+ },
+ {
+  "name": "miss_net",
+  "what": "The slope of net points on n, misses only",
+  "value": 0.094,
+  "low": 0.0574,
+  "high": 0.1311,
+  "source": "code/crash.py, run of 2026-12-31",
+  "allowed": 0.018,
+  "allowed_interval": 0.022
+ },
+ {
+  "name": "make_opp",
+  "what": "CC2: the slope of the other team's points on its next trip on n, makes only",
+  "value": 0.0085,
+  "low": -0.023,
+  "high": 0.0415,
+  "source": "code/crash.py, run of 2026-12-31",
+  "allowed": 0.015,
+  "allowed_interval": 0.02
+ },
+ {
+  "name": "oreb",
+  "what": "CC3: the slope of getting the ball back on n, misses only, in rebounds per 100 misses",
+  "value": 8.48,
+  "low": 7.29,
+  "high": 9.55,
+  "source": "code/crash.py, run of 2026-12-31",
+  "allowed": 0.7,
+  "allowed_interval": 0.8
+ },
+ {
+  "name": "balance",
+  "what": "The balance check: how many more teammates went on makes than on misses, with the same controls",
+  "value": -0.0021,
+  "low": -0.0153,
+  "high": 0.0108,
+  "source": "code/crash.py, run of 2026-12-31",
+  "allowed": 0.015,
+  "allowed_interval": 0.02
+ }
+]

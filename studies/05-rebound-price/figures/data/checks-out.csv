@@ -1,0 +1,6 @@
+pos;label;kind;x;minus;plus;est;ci
+1.50000;No adjustment for regression to the mean;out;2.38994;1.75496;1.83768;$+$2.4;[0.6, 4.2]
+2.50000;Adjustment by prior net rating;out;2.49332;1.62421;1.61749;$+$2.5;[0.9, 4.1]
+3.50000;Adjustment by net rating and second chances;out;2.78204;1.58136;1.73638;$+$2.8;[1.2, 4.5]
+4.50000;48 largest declines, sign reversed;out;2.59538;1.77799;1.62952;$+$2.6;[0.8, 4.2]
+5.50000;Excluding 2012--13 and 2015--16;out;1.68677;1.50283;2.14062;$+$1.7;[0.2, 3.8]

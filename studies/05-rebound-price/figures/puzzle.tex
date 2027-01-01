@@ -1,0 +1,17 @@
+% Two aligned decompositions with the same rows. Bars run from the running total to the next one.
+\begin{tikzpicture}
+\newcommand{\steps}[2]{% file, colour
+  \pgfplotstableread{\figdata/#1.csv}\T
+  \pgfplotsinvokeforeach{0,...,7}{%
+    \pgfplotstablegetelem{##1}{left}\of\T\edef\L{\pgfplotsretval}\pgfplotstablegetelem{##1}{right}\of\T\edef\Rr{\pgfplotsretval}%
+    \edef\todo{\ifnum##1=0 \noexpand\filldraw[fill=white,draw=#2,line width=.8pt]\else\noexpand\fill[\ifnum##1=7 ink\else#2\fi]\fi (axis cs:\L,##1-.2) rectangle (axis cs:\Rr,##1+.2);}\todo
+    \ifnum##1<7 \edef\todo{\noexpand\draw[light,line width=.5pt] (axis cs:\Rr,##1+.2) -- (axis cs:\Rr,##1+.8);}\todo\fi}}
+\begin{groupplot}[group style={group size=2 by 1,horizontal sep=.55in},coefs,width=2.42in,height=3.05in,ymin=-.6,ymax=7.5,xmin=-.25,xmax=1.45,xtick={0,.5,1},ytick=data,xlabel={Points per 100 possessions}]
+\nextgroupplot[yticklabels from table={\figdata/puzzle-O.csv}{label},title={(a) One point of OREB\%}]
+  \addplot[draw=none,mark=none] table[x=right,y=pos]{\figdata/puzzle-O.csv}; \zeroline{-.6}{7.5} \addplot+[draw=none,mark=none,error bars/.cd,x dir=both,x explicit,error bar style={mid,line width=.6pt},error mark options={mid,rotate=90,mark size=1.3pt,line width=.6pt}] table[x=right,y expr=\thisrow{pos}+.36,x error minus=minus,x error plus=plus]{\figdata/ci-O.csv}; \steps{puzzle-O}{rust}
+  \addplot[draw=none,mark=none,nodes near coords,point meta=explicit symbolic,nodes near coords style={anchor=east,font=\footnotesize,ink,inner sep=0pt}] table[x expr=1.75,y=pos,meta=est]{\figdata/puzzle-O.csv};
+\nextgroupplot[yticklabels={},title={(b) One point of DREB\%}]
+  \addplot[draw=none,mark=none] table[x=right,y=pos]{\figdata/puzzle-D.csv}; \zeroline{-.6}{7.5} \addplot+[draw=none,mark=none,error bars/.cd,x dir=both,x explicit,error bar style={mid,line width=.6pt},error mark options={mid,rotate=90,mark size=1.3pt,line width=.6pt}] table[x=right,y expr=\thisrow{pos}+.36,x error minus=minus,x error plus=plus]{\figdata/ci-D.csv}; \steps{puzzle-D}{navy}
+  \addplot[draw=none,mark=none,nodes near coords,point meta=explicit symbolic,nodes near coords style={anchor=east,font=\footnotesize,ink,inner sep=0pt}] table[x expr=1.75,y=pos,meta=est]{\figdata/puzzle-D.csv};
+\end{groupplot}
+\end{tikzpicture}

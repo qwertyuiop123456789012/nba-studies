@@ -1,0 +1,24 @@
+\begin{tikzpicture}
+\begin{axis}[name=a,coefs,width=3.75in,height=2.05in,xmin=0,xmax=9,ymin=-.6,ymax=3.6,xtick={0,2,4,6,8},ytick=data,yticklabels from table={\figdata/ledger.csv}{label},xlabel={Points per 100 jump shots},
+  title={(a) Decomposition of net points per additional crasher}]
+  \zeroline{-.6}{3.6}
+  \addplot[draw=none,forget plot] table[x=right,y=pos]{\figdata/ledger.csv};
+  \pgfplotstableread{\figdata/ledger.csv}\T
+  \pgfplotsinvokeforeach{0,1,2,3}{%
+    \pgfplotstablegetelem{#1}{left}\of\T\edef\L{\pgfplotsretval}\pgfplotstablegetelem{#1}{right}\of\T\edef\Rr{\pgfplotsretval}%
+    \edef\todo{\noexpand\fill[\ifcase#1 rust\or navy\or navy\or ink\fi] (axis cs:\L,#1-.17) rectangle (axis cs:\Rr,#1+.17);}\todo
+    \ifnum#1<2\pgfplotstablegetelem{#1}{right}\of\T\edef\todo{\noexpand\draw[light,line width=.5pt] (axis cs:\Rr,#1+.17) -- (axis cs:\Rr,#1+.83);}\todo\fi
+    \ifnum#1=2\edef\todo{\noexpand\draw[light,line width=.5pt] (axis cs:\Rr,2.17) -- (axis cs:\Rr,2.83);}\todo\fi}
+  \addplot+[draw=none,mark=none,error bars/.cd,x dir=both,x explicit,error bar style={mid,line width=.6pt},error mark options={mid,rotate=90,mark size=1.5pt,line width=.6pt}] table[x=right,y expr=\thisrow{pos}+.34,x error minus=minus,x error plus=plus]{\figdata/ledger.csv};
+  \addplot[draw=none,mark=none,nodes near coords,point meta=explicit symbolic,nodes near coords style={anchor=east,font=\footnotesize,ink}] table[x expr=10.3,y=pos,meta=est]{\figdata/ledger.csv};
+  \addplot[draw=none,mark=none,nodes near coords,point meta=explicit symbolic,nodes near coords style={anchor=west,font=\footnotesize,ink}] table[x expr=10.4,y=pos,meta=ci]{\figdata/ledger.csv};
+  \node[anchor=south east,mid,font=\footnotesize\itshape] at (axis cs:10.3,-.55) {Est.}; \node[anchor=south west,mid,font=\footnotesize\itshape] at (axis cs:10.4,-.55) {95\% CI};
+\end{axis}
+\begin{axis}[at={(a.south west)},yshift=-.98in,anchor=north west,coefs,width=3.75in,height=1.7in,xmin=-3,xmax=6,ymin=-.6,ymax=2.5,xtick={-2,0,2,4,6},ytick=data,yticklabels from table={\figdata/ledger-time.csv}{label},xlabel={Opponent points per 100 jump shots (cost)},
+  title={(b) Timing of the opponent's points (exploratory)}]
+  \zeroline{-.6}{2.5}
+  \addplot+[navy,mark=square*,mark options={fill=navy},interval] table[x=x,y=pos,x error minus=minus,x error plus=plus]{\figdata/ledger-time.csv};
+  \addplot[draw=none,mark=none,nodes near coords,point meta=explicit symbolic,nodes near coords style={anchor=east,font=\footnotesize,ink}] table[x expr=7.3,y=pos,meta=est]{\figdata/ledger-time.csv};
+  \addplot[draw=none,mark=none,nodes near coords,point meta=explicit symbolic,nodes near coords style={anchor=west,font=\footnotesize,ink}] table[x expr=7.4,y=pos,meta=ci]{\figdata/ledger-time.csv};
+\end{axis}
+\end{tikzpicture}

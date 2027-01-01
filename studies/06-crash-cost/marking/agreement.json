@@ -1,0 +1,194 @@
+{
+ "even 50: rule against claude": {
+  "agree": 95.5,
+  "kappa": 0.8837809917355371,
+  "extra": 4,
+  "missed": 5,
+  "same_count": 82.0,
+  "mean_a": 1.04,
+  "mean_b": 1.06,
+  "agree_ci": [
+   92.5,
+   98.0
+  ],
+  "kappa_ci": [
+   0.8109879032258066,
+   0.9486652977412731
+  ],
+  "always stayed": 73.5
+ },
+ "even 50: rule against owner": {
+  "agree": 92.0,
+  "kappa": 0.8065764023210833,
+  "extra": 2,
+  "missed": 14,
+  "same_count": 70.0,
+  "mean_a": 1.04,
+  "mean_b": 1.28,
+  "agree_ci": [
+   88.5,
+   95.5
+  ],
+  "kappa_ci": [
+   0.712571857035741,
+   0.8892768206485793
+  ],
+  "always stayed": 68.0
+ },
+ "even 50: claude against owner": {
+  "agree": 93.5,
+  "kappa": 0.8435243139142996,
+  "extra": 1,
+  "missed": 12,
+  "same_count": 74.0,
+  "mean_a": 1.06,
+  "mean_b": 1.28,
+  "agree_ci": [
+   90.5,
+   96.5
+  ],
+  "kappa_ci": [
+   0.7672253258845438,
+   0.9146965634901291
+  ],
+  "always stayed": 68.0
+ },
+ "odd 50: rule against claude": {
+  "agree": 97.5,
+  "kappa": 0.9354338842975206,
+  "extra": 3,
+  "missed": 2,
+  "same_count": 90.0,
+  "mean_a": 1.06,
+  "mean_b": 1.04,
+  "agree_ci": [
+   95.5,
+   99.5
+  ],
+  "kappa_ci": [
+   0.8791826244093429,
+   0.9867549668874173
+  ],
+  "always stayed": 74.0
+ },
+ "odd 50: rule against owner": {
+  "agree": 92.0,
+  "kappa": 0.8106284767428099,
+  "extra": 1,
+  "missed": 15,
+  "same_count": 72.0,
+  "mean_a": 1.06,
+  "mean_b": 1.34,
+  "agree_ci": [
+   88.5,
+   95.5
+  ],
+  "kappa_ci": [
+   0.7182635713888881,
+   0.8889012331963114
+  ],
+  "always stayed": 66.5
+ },
+ "odd 50: claude against owner": {
+  "agree": 90.5,
+  "kappa": 0.7742395437262358,
+  "extra": 2,
+  "missed": 17,
+  "same_count": 68.0,
+  "mean_a": 1.04,
+  "mean_b": 1.34,
+  "agree_ci": [
+   86.5,
+   94.5
+  ],
+  "kappa_ci": [
+   0.6781573609480089,
+   0.8636406196799454
+  ],
+  "always stayed": 66.5
+ },
+ "all 100: rule against claude": {
+  "agree": 96.5,
+  "kappa": 0.9096045197740112,
+  "extra": 7,
+  "missed": 7,
+  "same_count": 86.0,
+  "mean_a": 1.05,
+  "mean_b": 1.05,
+  "agree_ci": [
+   94.75,
+   98.0
+  ],
+  "kappa_ci": [
+   0.8639084307838154,
+   0.9501360388283564
+  ],
+  "always stayed": 73.75
+ },
+ "all 100: rule against owner": {
+  "agree": 92.0,
+  "kappa": 0.8086410524742115,
+  "extra": 3,
+  "missed": 29,
+  "same_count": 71.0,
+  "mean_a": 1.05,
+  "mean_b": 1.31,
+  "agree_ci": [
+   89.5,
+   94.5
+  ],
+  "kappa_ci": [
+   0.7471513106788723,
+   0.8668230037905595
+  ],
+  "always stayed": 67.25
+ },
+ "all 100: claude against owner": {
+  "agree": 92.0,
+  "kappa": 0.8086410524742115,
+  "extra": 3,
+  "missed": 29,
+  "same_count": 71.0,
+  "mean_a": 1.05,
+  "mean_b": 1.31,
+  "agree_ci": [
+   89.5,
+   94.25
+  ],
+  "kappa_ci": [
+   0.7459614382490879,
+   0.8643529941702348
+  ],
+  "always stayed": 67.25
+ },
+ "all 100: rule, 10 feet against owner": {
+  "agree": 95.0,
+  "agree_ci": [
+   93.0,
+   97.0
+  ]
+ },
+ "10 feet, gain in agreement with the owner": [
+  3.0,
+  1.25,
+  4.75
+ ],
+ "shots with nobody going, of 100": {
+  "rule": 24,
+  "owner": 14,
+  "gap": [
+   10.0,
+   4.0,
+   17.0
+  ]
+ },
+ "shots with nobody going, whole study, percent": {
+  "8 feet": 23.696454355847905,
+  "10 feet": 17.155997646932992
+ },
+ "owner only": {
+  "all": 29,
+  "ended 8 to 10 feet out": 13,
+  "farther out, at least 2 feet closer": 11
+ }
+}

@@ -1,0 +1,17 @@
+{
+  "status": "running",
+  "locked_plans": {
+    "plan.md": "ac865ec85d57579c56392f41e1128ca3acdb13df46f4df26008fdbbaedde5799"
+  },
+  "frozen": {
+    "versions/paper-v1.0.pdf": "5ba8fc001dd3534cdbaf1217a999dc9dfea68cf03edf87f03470ae6c411212c4"
+  },
+  "made_from": {
+    "paper.tex": "43270945e5efcb7053152eb045ac802b71ad5c10f76b3a3852fdeaf20e121de7",
+    "code/climbers.py": "4fc4985f1bdc8b5a89e3870b39a57c55c94a80d80a2cbba70f2fd951ab0eeb24",
+    "code/figures.py": "966fe07df63e12b6a31f40ab511c3f0ce3cf802c2b463df68bb2600c2943ba80",
+    "code/figures_talk.py": "5487e736adc74654d87216980fb708269e27b91f2eaec3a00b810ae51b0903d5",
+    "code/houston_pair.py": "c5ff50e869343ff12dbc8cf3a7b3cc9d67f8618964dc308c6fe22aec37fff21a",
+    "code/slope_gap.py": "0606eb566130f8898780029b2484d6ba39bdd2f2fc29bd5bf14594b76071ef80"
+  }
+}

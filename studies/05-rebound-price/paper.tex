@@ -1,0 +1,249 @@
+% Paper A of the rebounding series. Build from the repo root:
+%     python3 studies/05-rebound-price/code/figures.py && tectonic studies/05-rebound-price/paper.tex
+\documentclass[11pt,letterpaper]{article}
+\input{../_template/journal/journal.tex}
+\renewcommand{\repo}{https://github.com/qwertyuiop123456789012/nba-studies}   % the public repository; journal.tex gives the private working one
+\newcommand{\bg}[1]{\href{\repo/blob/main/rebounding/background/A-price-background.pdf}{Background~A, #1}}
+\widowpenalty=10000\clubpenalty=10000
+\begin{document}
+\papertitle{One Rebound, Two Answers: Why Offensive Rebounding Percentage Hides What a Rebound Is Worth}{One Rebound, Two Answers}{Version 1.0, January 1, 2027. Not submitted or peer reviewed.}{Code, the locked analysis plan and the results are in the folder \texttt{studies/05-rebound-price} of \url{\repo}; the code for Sections~\ref{sec:price} and~\ref{sec:puzzle} is in \texttt{studies/04-rebounding-value}. Supplementary analyses are in \href{\repo/blob/main/rebounding/background/A-price-background.pdf}{Background~A}, and definitions and data checks are in \href{\repo/blob/main/rebounding/background/0-data-and-definitions.pdf}{Background~0}.}
+
+\begin{abstract}
+An offensive rebound for one team is a defensive rebound that its opponent did not get, so the two should have equal value. Across 510 NBA team-seasons from 2006--07 through 2022--23, however, an additional percentage point of offensive rebounding is associated with almost no difference in net rating (0.02 points per 100 possessions), while a point of defensive rebounding is associated with 1.07. Using 1.76 million missed shots, this paper estimates that the recovery of one miss changes the expected score by 1.21 points (95\% confidence interval, 1.20 to 1.22), regardless of which team recovers it. It then decomposes the team-level associations into components that sum exactly. Teams with higher offensive rebounding percentages do score more on second chances, but they score less before the first offensive rebound of a possession, mainly because of lower shooting accuracy. For defensive rebounding, denied second chances account for 0.48 of the 1.07 points, and the remainder reflects other strengths of the same teams. In a planned comparison of year-over-year changes, adjusted for regression toward the mean, the rest of a team's net rating, apart from the second-chance scoring tied to its rebounding, fell by an estimated 2.1 points (0.7 to 3.3) in the 48 largest offensive increases. It showed no clear change in the 48 largest defensive increases (0.3; $-0.7$ to 1.4). The difference, 2.4 points (0.8 to 4.0), is positive in all nine sensitivity analyses, but four of their intervals include zero. The evidence is exploratory and does not identify causes.
+\end{abstract}
+
+\section{Introduction}
+Houston led the NBA in offensive rebounding percentage in 2022--23 and finished with the third-worst net rating in the league. It led again in 2024--25, when its net rating of 4.7 was about fifth. In 2019--20, Milwaukee was among the lowest teams in offensive rebounding percentage, first in defensive rebounding percentage, and had the best net rating. These cases reflect a general pattern. Over 17 seasons, offensive rebounding percentage shows almost no association with team quality, and defensive rebounding percentage shows a strong one (Figure~\ref{fig:big}).
+
+\begin{figure}[t]
+  \centering\Fig{bigpicture}
+  \caption{Rebounding percentages and net rating across 510 team-seasons.}\label{fig:big}
+  \notes{Partial regression plots, 2006--07 to 2022--23. Each variable is adjusted by removing season averages and its linear association with the other rebounding percentage, so the slope through the points equals the coefficient in equation~\eqref{eq:slope}. Brackets give 95\% confidence intervals. Net rating is in points per 100 possessions. Both panels use the same scales. The two teams labeled are discussed in the text.}
+\end{figure}
+
+The contrast is puzzling because the two statistics describe the same events. Every missed shot that can be rebounded is recovered by one team or the other. If Houston recovers its own miss, it gains an offensive rebound and its opponent loses a defensive rebound, and the effect on the expected score is the same whichever team's ledger records it. An individual rebound cannot be worth more at one end of the court than at the other.
+
+This paper argues that the percentages combine two things: the value of the rebounds, and the other characteristics of the teams that obtain them. The first is equal at the two ends. The second is not. Teams with high offensive rebounding percentages tend to shoot less accurately, which offsets most of what they gain from second chances. Teams with high defensive rebounding percentages also tend to defend well in other respects and to score efficiently, and those strengths account for a little more than half of their advantage in net rating.
+
+Individual parts of this argument are familiar. \citet{tyson} documents a similar contrast in ten recent seasons, using rebounds per 100 possessions instead of percentages, and suggests weaker shooting, spacing and transition defense as explanations. \citet{skinner} values an additional point of offensive rebounding percentage at 0.62 points per 100 possessions before any costs, and \citet{leeman} values an offensive rebound at about 1.09 points. \citet{poropudas} attribute 23\% of the variation in offensive efficiency to rebounding and 45\% to shooting. Studies of the defensive cost of pursuing offensive rebounds have not reached a common conclusion \citep{wiens,partnow,lowe16}, and a companion paper addresses that question \citep{crash}. These studies value a rebound, break down efficiency, or describe the association with winning. The contribution here is to put the value of a rebound and the team-level association in the same units and account for the whole difference between them, at both ends of the court. The paper also examines whether the pattern persists when a team's rebounding changes sharply.
+
+All of the evidence is exploratory and descriptive. Most of the analysis was first developed in a longer working paper \citep{dee} that used the same seasons. Only the comparison of year-over-year changes in Section~\ref{sec:largest} was specified before it was run, and earlier results already indicated its likely outcome. The paper should be read as a clearer presentation of the pattern and not as independent confirmation.
+
+\section{Data and definitions}
+\label{sec:data}
+The data are ESPN play-by-play and box scores from the public \emph{sportsdataverse} files \citep{sdv}. The main sample covers 2006--07 through 2022--23 and contains 1.76 million missed shots and 510 team-seasons. Results for 2023--24 through 2025--26 are reported separately. Games whose plays do not reproduce the box score are excluded. The exclusion is minor in most seasons but removes 42\% of games in 2015--16 and 11\% in 2012--13, and the principal comparison is repeated without those seasons.
+
+A \emph{live miss} is a missed field goal, or a missed final free throw, that either team could rebound. Entries that the play-by-play labels as rebounds after the first of two free throws, or as time expires, are omitted. When the shooting team recovers a live miss, it is an offensive rebound, and otherwise it is a defensive rebound. The percentages are
+\begin{equation}
+  \mathrm{OREB\%}=\frac{100\times\text{offensive rebounds}}{\text{offensive rebounds}+\text{opp.\ defensive rebounds}},\qquad \mathrm{DREB\%}=100-\text{opp.}\ \mathrm{OREB\%} .
+\end{equation}
+
+\begin{figure}[t]
+  \centering\Fig{game}
+  \caption{Every live miss in Houston's 125--103 win at Portland, January 18, 2025.}\label{fig:game}
+  \notes{Each stem is one live miss. Tall stems with filled markers were recovered by the shooting team, and short stems with open markers by its opponent. Percentages include rebounds credited to the team. The game had the most offensive recoveries of any Houston game in 2024--25 and was selected for that reason; it illustrates the definitions and is not evidence for the results. Misses a few seconds apart overlap.}
+\end{figure}
+
+Figure~\ref{fig:game} illustrates the definitions. Houston missed 63 shots that could be rebounded and recovered 29, for an offensive rebounding percentage of 46. Those recoveries came on 19 possessions and led to 24 points before Portland next had the ball. After the 34 misses that Houston did not recover, Portland scored 42 points on the possessions that followed. Portland recovered 9 of its own 50 misses, which gives Houston a defensive rebounding percentage of 82. Official box scores credit most rebounds to individuals, but a ball knocked out of bounds is credited to a team. Such team rebounds are included here because possession is what matters. In this game they raise Houston's percentage from 42, based on individual rebounds, to 46. Over the main sample the average offensive rebounding percentage is 27.5, compared with 24.8 when team rebounds are omitted.
+
+A possession continues through an offensive rebound and ends when the opponent gains the ball, a shot is made, or the period ends. Net rating is points scored minus points allowed per 100 possessions, using all minutes, because it is meant to describe the full result. Rebounding percentages exclude garbage time, when effort and lineups change. Garbage time is the fourth quarter with a lead of 25 or more and over 9 minutes left, 20 or more with 6 to 9 left, or 15 or more with under 6 left.
+
+\section{The value of one rebound}
+\label{sec:price}
+Consider a live miss and two possible results (Figure~\ref{fig:swing}). If the shooting team recovers the ball, it scores an average of $a$ points before the possession ends, and the opponent then scores $u$ on its next possession. If the opponent recovers the ball, its possession begins immediately and yields $b$. In both cases the shooting team would have the ball next, so the two sequences can be compared at that point. The value of a rebound is the difference in the shooting team's expected net points,
+\begin{equation}
+  S=(a-u)-(-b)=a+b-u . \label{eq:price}
+\end{equation}
+
+\begin{figure}[t]
+  \centering\Fig{swing}
+  \caption{Two sequences following a live miss.}\label{fig:swing}
+  \notes{Average points, 2006--07 to 2022--23. Both sequences end when the opponent's next possession is complete. 95\% confidence intervals: $a$ \val{a ci}, $u$ \val{u ci}, $b$ \val{b ci}, $S$ \val{S ci}. Labels are rounded; $S$ is calculated from unrounded values. The average $u$ includes the 3.3\% of cases in which the period ended before the opponent had another possession.}
+\end{figure}
+
+Outside garbage time, the estimate is $S=1.21$ points \CI{1.20}{1.22}. Most of it is the additional scoring of the team that retains the ball, $a=1.16$. The opponent's next possession is worth a similar amount in either case, 1.04 after an offensive rebound and 1.09 after a defensive rebound, and the difference, 0.04 before rounding, accounts for the rest. Most of it arises because the period ends before the opponent has the ball after 3.3\% of offensive rebounds, which count as zero in $u$. When a possession does follow, it is worth 1.08. An offensive rebound thus almost always postpones the opponent's possession and seldom eliminates it, so its value is somewhat more than one possession and well below two.
+
+Equation~\eqref{eq:price} applies equally to the defending team. A defensive rebound changes that team's expected net points by the same 1.21, because it is the other side of the same event. The average conceals differences by shot type and game situation, which are reported in \bg{Sections 1 and 2}.
+
+To compare this value with the team-level association, it must be expressed per percentage point. Teams average 49.3 live misses per 100 possessions, so one additional point of offensive rebounding percentage corresponds to about half a rebound. Net rating is measured per possession, and an offensive rebound almost never changes the number of possessions, so the opponent's scoring rate is nearly unaffected and only $a$ enters the calculation. One percentage point, with nothing else changed, would therefore raise net rating by $0.493\times1.16$, or about 0.57 points per 100 possessions \CI{0.57}{0.58}. The corresponding figure for defensive rebounding is the same.
+
+This equality refers to a single miss, for which it follows from the accounting. It does not establish that one percentage point is worth the same at both ends once the other differences between teams are taken into account. A test of that question in the working paper was inconclusive \citep{dee}.
+
+\section{Associations across teams}
+\label{sec:puzzle}
+\subsection{Specification}
+The association of each percentage with net rating is estimated by
+\begin{equation}
+  \mathrm{NetRtg}_{ts}=\beta_{O}\,\mathrm{OREB\%}_{ts}+\beta_{D}\,\mathrm{DREB\%}_{ts}+\lambda_{s}+\varepsilon_{ts},\label{eq:slope}
+\end{equation}
+for team $t$ in season $s$, with season effects $\lambda_s$. The coefficients are differences between teams with the same value of the other percentage in the same season. They are not effects of rebounding. If rebounds were the only difference between teams, both would be close to 0.57. Confidence intervals are percentile intervals from bootstraps that resample entire franchises and, separately, entire seasons. The wider interval is reported, from at least 2,000 samples.
+
+The estimates are $\beta_O=0.02$ \CI{-0.22}{0.27} and $\beta_D=1.07$ \CI{0.76}{1.36}. The first lies well below the value of the rebounds themselves, and the second is nearly twice as large. Their difference is 1.05 (0.60 to 1.46) in the main sample and 1.27 (0.42 to 2.04) in the later seasons.
+
+The three later seasons differ in one respect. The offensive coefficient was 0.35 ($-0.13$ to 0.76) across teams and 0.93 (0.40 to 1.46) within franchises, where no loss of first-chance scoring was visible (0.08; $-0.25$ to 0.36). Three seasons are too few to establish that the association has changed, but the results below describe 2006--07 to 2022--23.
+
+\subsection{Decomposition}
+A possession's \emph{first chance} is everything before its first offensive rebound of a live miss, and its \emph{second chances} are everything after. Net rating is the sum of scoring on first and second chances at both ends of the court, and first-chance scoring can be divided further into shooting accuracy, shot selection, turnovers and free throws. Because least-squares coefficients are linear in the outcome, the coefficient for net rating equals the sum of the coefficients obtained when each component $c$ is used as the outcome:
+\begin{equation}
+  \beta_{O}=\sum_{c}\beta_{O}^{(c)},\qquad \beta_{D}=\sum_{c}\beta_{D}^{(c)} .\label{eq:decomp}
+\end{equation}
+Accuracy compares shots from the same three areas of the court: within 4 feet of the basket, other two-point attempts, and three-point attempts. Each part is calculated with the others at their league averages. Small remainders from the products of two differences, and points missing from the play-by-play, are kept as components, so the decomposition has no residual. Figure~\ref{fig:puzzle} reports it with identical rows for the two percentages, and Appendix Table~\ref{tab:parts} gives the main components with their intervals.
+
+\begin{figure}[t]
+  \centering\Fig{puzzle}
+  \caption{Decomposition of the association between rebounding percentages and net rating.}\label{fig:puzzle}
+  \notes{Each bar begins at the running total of those above it, and the bars sum to net rating without rounding. The first six rows describe the end of the court where the percentage is earned, and the seventh combines everything at the other end. In panel (a) the first six refer to the team's own offense and in panel (b) to its opponents' offense, with the sign reversed so that positive values favor the team. The open bar is determined largely by construction (see text). Accuracy compares shots from the same areas of the court. Lines beneath the bars are 95\% confidence intervals, omitted for the two rows that combine several components. A component's interval includes zero when it reaches the start of its bar.}
+\end{figure}
+
+The first row is nearly equal in the two panels largely by construction. It values each additional rebound at the league average of 1.00 second-chance points per offensive rebound. This is less than $a=1.16$ because $a$ also counts points that follow later rebounds on the same possession.
+
+\subsection{Offensive rebounding}
+One additional point of offensive rebounding percentage was associated with 0.55 more second-chance points per 100 possessions (0.52 to 0.58), close to the value derived in Section~\ref{sec:price}. It was also associated with 0.45 fewer first-chance points (0.28 to 0.61). Most of that reduction, 0.38 points (0.24 to 0.51), reflects lower accuracy on shots from the same areas of the court.
+
+This pattern is not produced by missed shots creating opportunities for rebounds, because the percentage is calculated per miss. When the percentage is measured in one half of a team's games and scoring in the other, with the composition of misses held constant, first-chance scoring remains 0.44 points lower (0.25 to 0.61).
+
+Transition defense is the cost most often associated with offensive rebounding. In this decomposition, opponents' first-chance scoring accounts for $-0.09$ points, with an interval from $-0.24$ to 0.07. (The seventh row of Figure~\ref{fig:puzzle}(a), $-0.07$, also includes opponents' second chances.) Across teams, lower shooting accuracy offsets far more of the benefit than additional scoring by opponents does. Possible explanations include the limited spacing provided by many strong rebounders, a decision by weak shooting teams to pursue more misses, and constraints on the talent a team can acquire. The decomposition is consistent with each of them and does not distinguish among them.
+
+\subsection{Defensive rebounding}
+For defensive rebounding, denied second chances account for 0.48 points (0.44 to 0.51) of the association of 1.07. The other components mostly favor the same teams. Their opponents shot less accurately from the same areas (0.26 points; 0.13 to 0.41) and attempted less valuable shots (0.24; 0.18 to 0.29). The teams themselves also scored more (0.26; 0.03 to 0.48).
+
+One component has the opposite sign. Teams with higher defensive rebounding percentages forced fewer turnovers, a difference worth $-0.23$ points ($-0.27$ to $-0.18$). One possible explanation is that defenders who pursue steals are more often out of position when a shot is taken, so a conservative scheme would sacrifice turnovers for rebounding position. The coefficient on defensive rebounding percentage therefore describes a type of team, including its shot defense and its offense, and not the value of the rebounds alone.
+
+\section{Changes in team rebounding}
+\label{sec:climb}
+\subsection{Two illustrations}
+Comparisons across teams reflect differences in rosters, coaching and ownership. Changes within a franchise remove some of them. Figure~\ref{fig:pairs} shows two prominent improvements, expressed relative to the league average.
+
+\begin{figure}[t]
+  \centering\Fig{pairs}
+  \caption{Components of net rating in two improving teams.}\label{fig:pairs}
+  \notes{Open markers show the earlier season and filled markers the later one. Components are relative to the league average, with defensive components signed so that positive values favor the team. They sum to net rating except for points missing from the play-by-play. Changes are calculated from unrounded values. These are illustrations. The Houston comparison spans two seasons and was chosen after its results were known. Milwaukee had the largest one-year increase in DREB\% in the main sample.}
+\end{figure}
+
+Houston's net rating improved by 12.8 points per 100 possessions between its two league-leading seasons, from $-8.1$ to 4.7. Second-chance scoring rose by 1.0. First-chance scoring rose by 3.9, and opponents' first-chance scoring fell by 8.3. The team's offensive rebounding was exceptional in both seasons, and the improvement came almost entirely from other parts of its play.
+
+Milwaukee's net rating improved by 8.8 points between 2017--18 and 2018--19. Opponents' second-chance scoring accounted for 2.3 of them, and first-chance scoring at the two ends for 6.7.
+
+\subsection{One lineup's contribution}
+A single lineup accounted for little of Houston's advantage in offensive rebounding. Centers Steven Adams and Alperen Şengün, paired from February 2025, were reported to recover 51.8\% of available misses in 156 minutes through early April \citep{robinson}. I measure their contribution with substitution records and live misses outside garbage time. If $w$ is the share of the team's misses with both players on the court, $r_{1}$ the recovery rate on those misses, and $r_{0}$ the rate on all others, the lineup adds
+\begin{equation}
+  w\,(r_{1}-r_{0})
+\end{equation}
+to the team's percentage. Intervals resample Houston's games (10,000 samples) and hold the league average fixed. About 4\% of misses, for which the ten players could not be identified, are omitted.
+
+In 2024--25 the pair was on the court for 171 of 3,956 misses, or 4.3\%, and recovered 49.7\% of them \CI{42.9}{55.7}, compared with 34.5\% for other lineups. Its contribution was 0.7 percentage points \CI{0.2}{1.2}, while Houston led the league average by 7.1 on the same misses. In 2025--26 its share rose to 9.0\%, or 328 of 3,629 misses, and its recovery rate was 44.5\% \CI{39.9}{48.9}, compared with 36.9\%. The contribution was again 0.7 points \CI{0.2}{1.2}, of a lead of 8.6. Before calculating the rate for 2025--26, I predicted 47.5\%.
+
+Most of the lead would therefore have remained if the pair's misses had been recovered at the rate of Houston's other lineups. Some of those lineups included Adams, accounting for 18\% of their misses in the first season and 11\% in the second. With Adams on the court and Şengün off it, Houston recovered 43.2\% \CI{39.1}{47.3} in 2024--25 and 43.8\% \CI{38.3}{49.7} in 2025--26, and in neither season does the difference from the pair exclude zero. The data do not separate the pairing from Adams himself. These results are exploratory.
+
+\subsection{The largest increases}
+\label{sec:largest}
+The analysis uses all 480 year-over-year changes in the main sample and selects the 48 largest increases in each percentage, one in ten. For each, it examines the \emph{remaining components} of net rating, defined as the change in net rating minus the change in second-chance scoring at the end where the percentage is earned. If rebounding had improved in isolation, the remaining components would not have changed.
+
+Teams with large increases tended to be below average in the previous season, and such teams tend to improve regardless of rebounding. To adjust for this regression toward the mean, the remaining components are compared with the change predicted from their level in the previous season. The prediction is a linear relationship fitted to the 432 changes outside the group. The main comparison is the adjusted average for the defensive group minus the adjusted average for the offensive group.
+
+\begin{figure}[t]
+  \centering\Fig{climbers}
+  \caption{Changes in the remaining components of net rating.}\label{fig:climb}
+  \notes{Panels (a) and (b) show each of the 480 year-over-year changes, 2006--07 to 2022--23. Colored markers are the 48 largest increases, and the horizontal line is their mean before adjustment, which differs from the adjusted second row of panel (c). Panel (c) reports the average change in each component for these groups with 95\% confidence intervals. The first row is unadjusted, and the other rows are adjusted for regression toward the mean. The last three rows sum to the second apart from points missing from the play-by-play.}
+\end{figure}
+
+Among the 48 largest increases in offensive rebounding percentage, second-chance scoring rose by 2.2 points per 100 possessions, while net rating rose by only 0.6 ($-0.9$ to 2.0). After adjustment, the remaining components declined by an estimated 2.1 points (0.7 to 3.3), and first-chance offense accounted for 1.6 of this decline (Figure~\ref{fig:climb} and Table~\ref{tab:climb}). Among the 48 largest increases in defensive rebounding percentage, the adjusted change was 0.3, with an interval from $-0.7$ to 1.4. The difference between the groups is 2.4 points \CI{0.8}{4.0}.
+
+\begin{table}[t]
+  \caption{Average changes for the largest increases in rebounding percentage}\label{tab:climb}
+  \small
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrlrl@{}}
+    \toprule
+    & \multicolumn{2}{c}{48 largest OREB\% increases} & \multicolumn{2}{c}{48 largest DREB\% increases} \\
+    \cmidrule(lr){2-3}\cmidrule(l){4-5}
+    Change in & Estimate & 95\% CI & Estimate & 95\% CI \\
+    \midrule
+    \rowsfrom{\figdata/tab-climb.tex}
+    \bottomrule
+  \end{tabular*}
+  \notes{Points per 100 possessions, except the first row, relative to the league average. 480 year-over-year changes, 2006--07 to 2022--23. Ten changes belong to both groups. Adjusted rows remove the change predicted from the previous season's level of the remaining components combined. Confidence intervals are the wider of bootstraps by franchise and by pair of seasons, with the groups and the adjustment recalculated in each sample.}
+\end{table}
+
+The contrast between the two percentages is also present, but smaller, when every pair of consecutive seasons is used. One additional point of offensive rebounding percentage was then associated with a change in net rating of 0.18 (0.01 to 0.34), compared with 0.71 (0.46 to 0.97) for defensive rebounding percentage. The gap between them is about half of the gap across teams.
+
+The offensive result for the largest increases agrees with the comparison across teams. The defensive result is inconclusive: the comparison does not show whether other strengths accompany an improvement in defensive rebounding. An exploratory analysis of each franchise over all 17 seasons suggests that they do. Within a franchise, one point of defensive rebounding percentage was associated with 0.27 more first-chance points scored (0.08 to 0.46) and 0.33 fewer allowed (0.15 to 0.49). Between consecutive seasons the estimates were smaller, 0.14 ($-0.05$ to 0.33) and 0.11 ($-0.09$ to 0.30).
+
+Noise in one-year changes may account for part of that difference. Comparisons of half-seasons indicate that about 48\% of the variance in annual changes in defensive rebounding percentage is repeatable and not noise, compared with 77\% for offensive rebounding percentage. Chance variation in rebounding should be unrelated to the other components, so it biases both group estimates toward zero, and the defensive estimate by more.
+
+\begin{figure}[t]
+  \centering\Fig{checks}
+  \caption{Difference between the groups under alternative specifications.}\label{fig:checks}
+  \notes{Adjusted change in the remaining components for the DREB\% group minus that for the OREB\% group. Horizontal lines are 95\% confidence intervals. Open markers denote intervals that include zero. All analyses were planned.}
+\end{figure}
+
+\subsection{Sensitivity analysis}
+Figure~\ref{fig:checks} reports the difference between the groups under alternative choices. The estimate is positive in each. Five of the nine intervals exclude zero, including those that omit the adjustment, adjust in other ways, examine the largest declines, or omit the two seasons with incomplete data. Four include zero: selecting the groups in one half of games and measuring the outcome in the other, 1.7 ($-0.2$ to 3.5); the 24 largest increases; the 96 largest increases; and the later seasons, which contain only nine changes per group. For the offensive group alone, the interval includes zero among the 96 largest increases and in the later seasons. Among the largest decreases in defensive rebounding percentage, the remaining components also fell, by 1.1 points (0.0 to 2.7). The direction of the difference is therefore stable, while its magnitude depends on how a large increase is defined. Appendix Table~\ref{tab:checks} gives the estimates for each group.
+
+\section{Discussion}
+The coefficient on a team's rebounding percentage is a poor estimate of what rebounds are worth. It understates their value on offense, where high percentages accompany less accurate shooting, and overstates it on defense, where they accompany other strengths.
+
+The distinction matters for how each statistic is used. A coefficient near zero does not imply that offensive rebounds lack value: a recovered miss is worth 1.21 points on average, whichever team recovers it. Whether an additional player should pursue it depends on the defensive cost of doing so, which is examined separately \citep{crash}. For roster decisions, the decomposition suggests evaluating rebounding jointly with shooting and spacing. A player who adds offensive rebounds without reducing first-chance efficiency would be worth more than the league-wide association implies.  Defensive rebounding percentage remains a useful indicator of team quality, although only 0.48 of its association of 1.07 consists of denied second chances.
+
+I read these results as a reason to keep pursuing offensive rebounds, and to look for players and lineups that gain possessions without giving up spacing or shooting. The results do not show how a team could obtain that combination.
+
+\subsection*{Limitations}
+No analysis here is an independent test, for the reasons given in the introduction. The associations also have no causal interpretation: large changes in rebounding coincide with changes in players and coaches, and the data cannot separate their influences.
+
+The two groups of increases are not fully comparable. Ten changes belong to both, and the offensive increases were larger (4.2 percentage points compared with 3.2), so the difference of 2.4 points is not a value per point of rebounding.
+
+\section{Conclusion}
+A recovered miss is worth 1.21 points on average, yet a team's offensive rebounding percentage said almost nothing about its net rating from 2006--07 through 2022--23. The accounting closes that gap. Lower first-chance scoring offsets 0.45 of the 0.55 points gained on second chances, 0.38 of it through lower accuracy, and most of the rest is offset at the other end of the court, although the interval for that part includes zero. Denied second chances make up only 0.48 of the 1.07 points associated with defensive rebounding. The accounting does not explain why strong offensive rebounding and weak shooting occur together, or whether a team could have the first without the second. Answering that requires variation in rebounding that does not come with a change of roster or coach. How much of a player's rebounding becomes additional rebounding for his team is taken up in a companion paper \citep{credit}.
+
+\appendix
+\section{Additional tables}
+\begin{table}[H]
+  \caption{Components of the association with net rating}\label{tab:parts}
+  \small
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrlrl@{}}
+    \toprule
+    & \multicolumn{2}{c}{One point of OREB\%} & \multicolumn{2}{c}{One point of DREB\%} \\
+    \cmidrule(lr){2-3}\cmidrule(l){4-5}
+    Outcome & Estimate & 95\% CI & Estimate & 95\% CI \\
+    \midrule
+    \rowsfrom{\figdata/tab-parts.tex}
+    \bottomrule
+  \end{tabular*}
+  \notes{Points per 100 possessions, 510 team-seasons, 2006--07 to 2022--23. Each row is a separate regression on both percentages with season effects, equation~\eqref{eq:slope}. Defensive rows are signed so that positive values favor the team. Indented rows are parts of the row above them and omit small remainders, so they may not sum exactly. An interval end shown as $-$0.00 is slightly below zero. Shot selection is the value of the locations from which shots were attempted. Exploratory.}
+\end{table}
+
+\begin{table}[tbp]
+  \caption{Remaining components of net rating under all specifications}\label{tab:checks}
+  \footnotesize
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrlrlrl@{}}
+    \toprule
+    & \multicolumn{2}{c}{OREB\% group} & \multicolumn{2}{c}{DREB\% group} & \multicolumn{2}{c}{Difference} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+    Specification & Est. & 95\% CI & Est. & 95\% CI & Est. & 95\% CI \\
+    \midrule
+    \rowsfrom{\figdata/tab-checks.tex}
+    \bottomrule
+  \end{tabular*}
+  \notes{Points per 100 possessions. Definitions follow Table~\ref{tab:climb}. For the largest declines the sign is reversed so that the rows can be compared. When 2012--13 and 2015--16 are excluded, each group contains 36 changes. With separate games, each change enters twice, once for each half, and each group contains 96 observations. All were planned.}
+\end{table}
+
+\clearpage
+\section*{Data, code and use of artificial intelligence}
+The analysis plan, code, results and reviews are available in the repository cited on the first page. Raw data are not redistributed, and scripts are provided to obtain them. The code and the text were produced with Claude (Anthropic) under my direction. While I was away, and at my request, Claude also approved the plan and prepared the first draft. I approved the plan myself after the results were known. I have since read the plan and the paper in full. Separate AI agents reviewed the plan and the results, and each was rejected twice before it was accepted. The plan first lacked an adjustment for regression toward the mean and then had one that removed too much. The comparison had not been run at either stage, but the reviewer had estimated its likely result from earlier analyses, as a difference of 2.2 to 2.3. Another agent reconstructed the comparison of year-over-year changes from the plan and the working paper's season totals, and it agreed on all nine quantities compared. Because it used the same season totals, it could not detect an error in them. In one sensitivity analysis, without the two incomplete seasons, it obtained a difference of 1.87 where this paper reports 1.69, because two teams are nearly tied for the last place in a group. The conclusion is unchanged. No person has yet checked the code line by line.
+
+\citet{partnow}, \citet{skinner}, \citet{tyson} and \citet{wiens} were read in full, and \citet{robinson} was read in full by an AI agent. \citet{leeman}, \citet{lowe16} and \citet{poropudas} were read in part.
+
+\begin{thebibliography}{99}
+\bibitem[Dee(2027)]{crash} Dee, L. (2027). Before the shot falls: The benefits and costs of crashing the offensive glass. Version 1.0, \texttt{studies/06-crash-cost} in the repository cited on the first page.
+\bibitem[Dee(2026a)]{dee} Dee, L. (2026a). The economics of the rebound. Unpublished working draft.
+\bibitem[Dee(2026b)]{credit} Dee, L. (2026b). Collected or created? Individual and team rebounding in the NBA. Unpublished draft.
+\bibitem[Leeman(n.d.)]{leeman} Leeman, N. (n.d., about 2020). \href{https://thenbaunderground.com/analytics/not-all-possessions-are-created-equal}{Not all possessions are created equal: a four factors memoir}. \emph{The NBA Underground}.
+\bibitem[Lowe(2016)]{lowe16} Lowe, Z. (2016). \href{https://www.espn.com.au/nba/story/_/id/14505051/transition-defense-left-offensive-rebounds-cutting-room-floor}{Why are teams bored with boards?} \emph{ESPN}, January~5.
+\bibitem[Partnow(2016)]{partnow} Partnow, S. (2016). \href{https://fansided.com/2016/04/05/deep-dives-investigating-rebound-tradeoffs/}{Deep dives: investigating rebound tradeoffs}. \emph{Nylon Calculus}.
+\bibitem[Poropudas and Halme(2023)]{poropudas} Poropudas, J., and Halme, T. (2023, revised October 2026). \href{https://arxiv.org/abs/2305.13032}{Decomposing basketball team efficiency using the four factors and Shapley values}. arXiv:2305.13032.
+\bibitem[Robinson(2025)]{robinson} Robinson, N. (2025). \href{https://theniche-cache.com/americansports/2025/4/10/steven-adams-is-rocking-and-rolling-within-the-houston-rockets-double-big-line-up}{Steven Adams is rocking and rolling within the Houston Rockets' double-big line-up}. \emph{The Niche Cache}, April~10.
+\bibitem[Skinner(2016)]{skinner} Skinner, B. (2016). \href{https://gravityandlevity.wordpress.com/2016/01/05/the-value-of-improved-offensive-rebounding/}{The value of improved offensive rebounding}. \emph{Gravity and Levity}.
+\bibitem[sportsdataverse(n.d.)]{sdv} sportsdataverse (n.d.). \href{https://github.com/sportsdataverse/sportsdataverse-data}{sportsdataverse-data}. Public play-by-play and box-score files.
+\bibitem[Tyson(2025)]{tyson} Tyson, S. (2025). \href{https://spencertyson.substack.com/p/how-important-is-rebounding-when}{How important is rebounding when evaluating basketball players?} Blog post, May~20.
+\bibitem[Wiens et al.(2013)]{wiens} Wiens, J., Balakrishnan, G., Brooks, J., and Guttag, J. (2013). \href{https://public.websites.umich.edu/~wiensj/papers/SSAC2013.pdf}{To crash or not to crash}. \emph{MIT Sloan Sports Analytics Conference}.
+\end{thebibliography}
+\end{document}

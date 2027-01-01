@@ -1,0 +1,103 @@
+[
+ {
+  "name": "makes_early",
+  "what": "Made shots with an early timeout",
+  "value": 810,
+  "source": "code/timeouts_price.py, run of 2026-12-31",
+  "allowed": 15
+ },
+ {
+  "name": "makes_late",
+  "what": "Made shots with a late timeout",
+  "value": 425,
+  "source": "code/timeouts_price.py, run of 2026-12-31",
+  "allowed": 15
+ },
+ {
+  "name": "price_all",
+  "what": "Points per 100 makes: price of one more goer, all makes",
+  "value": 0.8473104023733724,
+  "source": "code/timeouts_price.py, run of 2026-12-31",
+  "allowed": 0.05,
+  "low": -2.3019175881020337,
+  "high": 4.150920025278031,
+  "allowed_interval": 0.5
+ },
+ {
+  "name": "price_no_early",
+  "what": "Points per 100 makes: the same without early timeouts (TO1)",
+  "value": 0.034719116059186296,
+  "source": "code/timeouts_price.py, run of 2026-12-31",
+  "allowed": 0.3,
+  "low": -3.3514149981825345,
+  "high": 3.5693430364125884,
+  "allowed_interval": 0.6
+ },
+ {
+  "name": "change",
+  "what": "Points per 100 makes: TO1's change",
+  "value": -0.8125912863141861,
+  "source": "code/timeouts_price.py, run of 2026-12-31",
+  "allowed": 0.3,
+  "low": -1.606220017657967,
+  "high": 0.04216131131972261,
+  "allowed_interval": 0.35
+ },
+ {
+  "name": "weighted_change",
+  "what": "Points per 100 makes: the weighted price minus the price after all makes",
+  "value": -0.7247771636070128,
+  "source": "code/timeouts_price.py, run of 2026-12-31",
+  "allowed": 0.35,
+  "low": -1.5702423078349357,
+  "high": 0.25642034357793286,
+  "allowed_interval": 0.45
+ },
+ {
+  "name": "V_after",
+  "what": "Points per 100 jump shots: V with the new price after makes (secondary check 1). q is 0.6237",
+  "value": 5.8477391489856405,
+  "source": "code/timeouts_price.py, run of 2026-12-31",
+  "allowed": 0.2,
+  "low": 3.12631952185316,
+  "high": 8.479201280126677,
+  "allowed_interval": 0.5
+ },
+ {
+  "name": "quick_change",
+  "what": "Points per 100 makes: the change for the first 7 seconds (secondary check 2)",
+  "value": -0.22918361645645613,
+  "source": "code/timeouts_price.py, run of 2026-12-31",
+  "allowed": 0.1,
+  "low": -0.5074168434416326,
+  "high": 0.011394030462582732,
+  "allowed_interval": 0.15
+ },
+ {
+  "name": "misses_early",
+  "what": "Misses left out in secondary check 6",
+  "value": 106,
+  "source": "code/timeouts_price.py, run of 2026-12-31",
+  "allowed": 10
+ },
+ {
+  "name": "goers_timeouts",
+  "what": "Percentage points: early timeouts per extra goer, from the regression",
+  "value": -0.48799149415775783,
+  "source": "code/timeouts_price.py, run of 2026-12-31",
+  "allowed": 0.1,
+  "low": -1.191303372347387,
+  "high": 0.27187759971703923,
+  "allowed_interval": 0.2
+ },
+ {
+  "name": "share_q4",
+  "what": "Percent: makes in the fourth quarter with an early timeout",
+  "value": 10.654867256637168,
+  "source": "code/timeouts_price.py, run of 2026-12-31",
+  "allowed": 0.3,
+  "low": 9.559764770962463,
+  "high": 11.73512026993602,
+  "allowed_interval": 0.4
+ }
+]
