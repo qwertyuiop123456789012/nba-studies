@@ -2,11 +2,11 @@
 
 Finished studies of how basketball works, by Lucas Dee. Each one starts with a question, sets its rules in a written plan, and ends in a paper. "We can't tell" counts as an answer here.
 
-| | Question | Short answer |
-|---|---|---|
-| [01](01-lead-collapse/) | Does a 20-point lead really play like 15? | **Yes, at halftime.** Between even teams it ends as a 15.2-point win on average (95% interval 14.6 to 15.8). |
-| [02](02-forecast-ceiling/) | How good can pre-game forecasts get? | **Most of each miss is luck.** The clearest room left is knowing who plays. How much room there is in all is uncertain. |
-| [03](03-big-upsets/) | How often do massive underdogs win, and which kind? | **About 1 game in 9.** Underdogs of 12 or more won 10.7% of games (95% interval 9.1% to 12.4%). Why a team was such an underdog made no detectable difference. |
+| | Question | Short answer | Paper |
+|---|---|---|---|
+| 01 | [Does a 20-point lead really play like 15?](01-lead-collapse/) | **Yes, at halftime.** Between even teams it ends as a 15.2-point win on average (95% interval 14.6 to 15.8). | [PDF](01-lead-collapse/paper.pdf) |
+| 02 | [How good can pre-game forecasts get?](02-forecast-ceiling/) | **Most of each miss is luck.** The clearest room left is knowing who plays. How much room there is in all is uncertain. | [PDF](02-forecast-ceiling/paper.pdf) |
+| 03 | [How often do massive underdogs win, and which kind?](03-big-upsets/) | **About 1 game in 9.** Underdogs of 12 or more won 10.7% of games (95% interval 9.1% to 12.4%). Why a team was such an underdog made no detectable difference. | [PDF](03-big-upsets/paper.pdf) |
 
 ![Halftime leads shrink by about a quarter](01-lead-collapse/chart.png)
 
